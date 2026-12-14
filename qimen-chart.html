@@ -882,58 +882,6 @@ gtag('config', 'G-VKV3FP5CRB');</script>
       <div id="track-history-list"></div>
     </div>
   </div>
-  <div class="paywall-panel" id="paywall-panel">
-    <div class="paywall-sheet">
-      <div class="paywall-header">
-        <span class="title">解鎖完整功能</span>
-        <button type="button" class="close-btn" aria-label="關閉" onclick="closePaywallPanel()">✕</button>
-      </div>
-      <div class="paywall-subtitle">排盤・奇門曆・出行訣，一次全部解鎖</div>
-      <ul class="paywall-feature-list">
-        <li>完整排盤（陰盤／陽盤／命盤）</li>
-        <li>奇門曆連續查詢</li>
-        <li>出行訣即時方位判斷</li>
-      </ul>
-      <div class="paywall-plans" id="paywall-plans">
-        <label class="paywall-plan" data-plan="monthly">
-          <input type="radio" name="paywall-plan" value="monthly" checked onchange="selectPaywallPlan('monthly')">
-          <span class="plan-radio-dot"></span>
-          <span class="plan-info">
-            <span class="plan-label-row">
-              <span class="plan-label">月繳</span>
-              <span class="plan-badge">14天免費試用</span>
-            </span>
-            <span class="plan-price" id="paywall-price-monthly">試用期滿後訂閱費用將於購買前顯示</span>
-          </span>
-        </label>
-        <label class="paywall-plan" data-plan="annual">
-          <input type="radio" name="paywall-plan" value="annual" onchange="selectPaywallPlan('annual')">
-          <span class="plan-radio-dot"></span>
-          <span class="plan-info">
-            <span class="plan-label-row">
-              <span class="plan-label">年繳</span>
-              <span class="plan-badge is-save">省最多33%</span>
-            </span>
-            <span class="plan-price" id="paywall-price-annual">訂閱費用將於購買前顯示</span>
-          </span>
-        </label>
-        <label class="paywall-plan" data-plan="lifetime">
-          <input type="radio" name="paywall-plan" value="lifetime" onchange="selectPaywallPlan('lifetime')">
-          <span class="plan-radio-dot"></span>
-          <span class="plan-info">
-            <span class="plan-label-row">
-              <span class="plan-label">終身買斷</span>
-              <span class="plan-badge is-lifetime">一次付清，永久使用</span>
-            </span>
-            <span class="plan-price" id="paywall-price-lifetime">購買金額將於購買前顯示</span>
-          </span>
-        </label>
-      </div>
-      <button type="button" class="paywall-cta" id="paywall-cta-btn" onclick="handlePaywallPurchase()">開始14天免費試用</button>
-      <button type="button" class="paywall-restore" onclick="handlePaywallRestore()">恢復購買</button>
-      <div class="paywall-status" id="paywall-status"></div>
-    </div>
-  </div>
   <div class="travel-track-clear-popup" id="travel-track-clear-popup">
     清除已記錄的路徑？
     <div class="btn-row">
@@ -5680,5 +5628,58 @@ renderRecordList();
   </div>
 </div>
 </div>
+<!-- 付費牆：放在 body 最外層（原本包在出行訣圖層 #travel-overlay 裡，圖層隱藏時付費牆也看不到） -->
+<div class="paywall-panel" id="paywall-panel">
+    <div class="paywall-sheet">
+      <div class="paywall-header">
+        <span class="title">解鎖完整功能</span>
+        <button type="button" class="close-btn" aria-label="關閉" onclick="closePaywallPanel()">✕</button>
+      </div>
+      <div class="paywall-subtitle">排盤・奇門曆・出行訣，一次全部解鎖</div>
+      <ul class="paywall-feature-list">
+        <li>完整排盤（陰盤／陽盤／命盤）</li>
+        <li>奇門曆連續查詢</li>
+        <li>出行訣即時方位判斷</li>
+      </ul>
+      <div class="paywall-plans" id="paywall-plans">
+        <label class="paywall-plan" data-plan="monthly">
+          <input type="radio" name="paywall-plan" value="monthly" checked onchange="selectPaywallPlan('monthly')">
+          <span class="plan-radio-dot"></span>
+          <span class="plan-info">
+            <span class="plan-label-row">
+              <span class="plan-label">月繳</span>
+              <span class="plan-badge">14天免費試用</span>
+            </span>
+            <span class="plan-price" id="paywall-price-monthly">試用期滿後訂閱費用將於購買前顯示</span>
+          </span>
+        </label>
+        <label class="paywall-plan" data-plan="annual">
+          <input type="radio" name="paywall-plan" value="annual" onchange="selectPaywallPlan('annual')">
+          <span class="plan-radio-dot"></span>
+          <span class="plan-info">
+            <span class="plan-label-row">
+              <span class="plan-label">年繳</span>
+              <span class="plan-badge is-save">省最多33%</span>
+            </span>
+            <span class="plan-price" id="paywall-price-annual">訂閱費用將於購買前顯示</span>
+          </span>
+        </label>
+        <label class="paywall-plan" data-plan="lifetime">
+          <input type="radio" name="paywall-plan" value="lifetime" onchange="selectPaywallPlan('lifetime')">
+          <span class="plan-radio-dot"></span>
+          <span class="plan-info">
+            <span class="plan-label-row">
+              <span class="plan-label">終身買斷</span>
+              <span class="plan-badge is-lifetime">一次付清，永久使用</span>
+            </span>
+            <span class="plan-price" id="paywall-price-lifetime">購買金額將於購買前顯示</span>
+          </span>
+        </label>
+      </div>
+      <button type="button" class="paywall-cta" id="paywall-cta-btn" onclick="handlePaywallPurchase()">開始14天免費試用</button>
+      <button type="button" class="paywall-restore" onclick="handlePaywallRestore()">恢復購買</button>
+      <div class="paywall-status" id="paywall-status"></div>
+    </div>
+  </div>
 </body>
 </html>
