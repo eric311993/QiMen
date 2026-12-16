@@ -29,10 +29,10 @@ document.write('<script src="' + (window.__isNative ? 'lib/lunar.js' : 'https://
 <script src="vendor/capacitor-native-purchases.js"></script>
 <link rel="apple-touch-icon" href="icon.PNG">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>奇門遁甲九宮排盤</title>
+<title>奇門通｜奇門遁甲九宮排盤</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="奇門遁甲">
+<meta name="apple-mobile-web-app-title" content="奇門通">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VKV3FP5CRB"></script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -56,7 +56,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
     </svg>
   </button>
   <div class="title-row-text" id="title-row-text">
-    <div class="title-row-line1">奇門遁甲</div>
+    <div class="title-row-line1">奇門通</div>
     <div class="title-row-line2" id="title-row-line2">九宮排盤</div>
   </div>
   <div class="title-actions">
@@ -956,7 +956,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
   </div>
 </div>
 <script>document.write('<script src="' + (window.__isNative ? 'lib/leaflet.js' : 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js') + '"><\/script>');</script>
-<script>const APP_VERSION = '2026.12.10 v3';
+<script>const APP_VERSION = '2026.12.16 v1';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
