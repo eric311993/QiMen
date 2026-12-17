@@ -88,6 +88,11 @@ gtag('config', 'G-VKV3FP5CRB');</script>
         <div class="settings-status-note">獨立設定，不隨陽盤時家改變</div>
       </div>
       <div class="settings-section">
+        <div class="settings-section-title">月家定局</div>
+        <div class="settings-seg" id="settings-month-ju-method"></div>
+        <div class="settings-status-note">四年一元：依年支換局；五年一元：依月柱甲子換局</div>
+      </div>
+      <div class="settings-section">
         <div class="settings-section-title">時區</div>
         <div class="settings-status-card" id="settings-timezone"></div>
         <div class="settings-status-note">節氣依真實交節時刻換算為此時區；日柱、時柱依當地時間</div>
@@ -972,7 +977,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
   </div>
 </div>
 <script>document.write('<script src="' + (window.__isNative ? 'lib/leaflet.js' : 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js') + '"><\/script>');</script>
-<script>const APP_VERSION = '2026.12.17 v10';
+<script>const APP_VERSION = '2026.12.17 v11';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -1916,6 +1921,13 @@ wrap.appendChild(btn);
 function renderSettingsJuMethod() {
 renderJuMethodButtons('settings-ju-method', YANG_TIME_JU_METHOD_LABEL, YANG_TIME_JU_METHOD, selectJuMethodFromSettings);
 renderJuMethodButtons('settings-mingpan-ju-method', MING_PAN_JU_METHOD_LABEL, MING_PAN_JU_METHOD, selectMingPanJuMethodFromSettings);
+renderJuMethodButtons('settings-month-ju-method', MONTH_JU_METHOD_LABEL, MONTH_JU_METHOD, selectMonthJuMethodFromSettings);
+}
+function selectMonthJuMethodFromSettings(method) {
+if (method === MONTH_JU_METHOD) return;
+applyMonthJuMethod(method, true);
+renderSettingsJuMethod();
+if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'month' && document.getElementById('hb-qiju').textContent !== '—') castChart();
 }
 function selectMingPanJuMethodFromSettings(method) {
 if (method === MING_PAN_JU_METHOD) return;
@@ -5000,8 +5012,38 @@ effectiveYear,
 isVerified: effectiveYear >= SAN_YUAN_VERIFIED_FROM_YEAR
 };
 }
-function getMonthWuXingJu(y, m, d, yearGZ) {
+const MONTH_JU_METHOD_KEY = 'qimenMonthJuMethod';
+const MONTH_JU_METHOD_LABEL = { branchGroup: '四年一元', fiveYearBlock: '五年一元' };
+let MONTH_JU_METHOD = (function() {
+try {
+const saved = localStorage.getItem(MONTH_JU_METHOD_KEY);
+return MONTH_JU_METHOD_LABEL[saved] ? saved : 'branchGroup';
+} catch (e) { return 'branchGroup'; }
+})();
+function applyMonthJuMethod(method, persist) {
+if (!MONTH_JU_METHOD_LABEL[method]) return;
+MONTH_JU_METHOD = method;
+if (persist) {
+try { localStorage.setItem(MONTH_JU_METHOD_KEY, method); } catch (e) {}
+}
+}
+const MONTH_BRANCH_GROUP_JU = [
+{ chartNum: 4, yuanName: '中元' },
+{ chartNum: 7, yuanName: '下元' },
+{ chartNum: 1, yuanName: '上元' }
+];
+function getMonthWuXingJu(y, m, d, yearGZ, method) {
 const effectiveYear = getEffectiveYearFromGanZhi(y, yearGZ);
+if ((method || MONTH_JU_METHOD) === 'branchGroup') {
+const group = MONTH_BRANCH_GROUP_JU[Math.floor(EARTH_BRANCH_LIST.indexOf(yearGZ[1]) / 4)];
+return {
+solsticeType: '陰',
+chartNum: group.chartNum,
+yuanName: group.yuanName,
+effectiveYear,
+isVerified: effectiveYear >= SAN_YUAN_VERIFIED_FROM_YEAR
+};
+}
 const offset = ((effectiveYear - SAN_YUAN_ANCHOR_YEAR) % 15 + 15) % 15;
 const blockIndex = Math.floor(offset / 5); 
 return {
@@ -5660,7 +5702,8 @@ if (r.mingPanMode) return (r.yangTimeJuMethod && r.yangTimeJuMethod !== 'interca
 const mode = r.plateMode || 'yin';
 if (mode === 'yin') return '陰盤';
 const subLabel = { year: '陽盤·年', month: '陽盤·月', day: '陽盤·日', time: '陽盤·時' };
-const juSuffix = (r.plateSubMode === 'time' && r.yangTimeJuMethod && r.yangTimeJuMethod !== 'intercalate') ? '·' + (YANG_TIME_JU_METHOD_LABEL[r.yangTimeJuMethod] || '') : '';
+const juSuffix = (r.plateSubMode === 'time' && r.yangTimeJuMethod && r.yangTimeJuMethod !== 'intercalate') ? '·' + (YANG_TIME_JU_METHOD_LABEL[r.yangTimeJuMethod] || '')
+: (r.plateSubMode === 'month') ? '·' + MONTH_JU_METHOD_LABEL[r.monthJuMethod || 'fiveYearBlock'] : '';
 return (subLabel[r.plateSubMode] || '陽盤') + juSuffix;
 }
 function restorePlateModeForRecord(r) {
@@ -5669,6 +5712,8 @@ if (targetMingPan) {
 applyMingPanJuMethod(r.yangTimeJuMethod || 'intercalate', false);
 } else if (r.plateMode === 'yang' && (r.plateSubMode || 'time') === 'time') {
 applyYangTimeJuMethod(r.yangTimeJuMethod || 'intercalate', false);
+} else if (r.plateMode === 'yang' && r.plateSubMode === 'month') {
+applyMonthJuMethod(r.monthJuMethod || 'fiveYearBlock', false);
 }
 if (targetMingPan) {
 if (!MING_PAN_MODE) toggleMingPan(); 
@@ -5709,6 +5754,7 @@ createdAt: new Date().toISOString(),
 plateMode: PLATE_MODE, 
 plateSubMode: PLATE_MODE === 'yang' ? PLATE_SUBMODE : null, 
 yangTimeJuMethod: MING_PAN_MODE ? MING_PAN_JU_METHOD : ((PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time') ? YANG_TIME_JU_METHOD : null),
+monthJuMethod: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'month') ? MONTH_JU_METHOD : null,
 timeZone: getActiveTimeZone(),
 mingPanMode: MING_PAN_MODE, 
 mingPanGender: MING_PAN_MODE ? MING_PAN_GENDER : null 
@@ -5773,6 +5819,7 @@ createdAt: item.createdAt || new Date().toISOString(),
 plateMode: item.plateMode,
 plateSubMode: item.plateSubMode,
 yangTimeJuMethod: item.yangTimeJuMethod || null,
+monthJuMethod: item.monthJuMethod || null,
 timeZone: item.timeZone || null,
 mingPanMode: item.mingPanMode,
 mingPanGender: item.mingPanGender
