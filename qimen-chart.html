@@ -972,7 +972,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
   </div>
 </div>
 <script>document.write('<script src="' + (window.__isNative ? 'lib/leaflet.js' : 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js') + '"><\/script>');</script>
-<script>const APP_VERSION = '2026.12.17 v9';
+<script>const APP_VERSION = '2026.12.17 v10';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -1533,6 +1533,7 @@ return timeZone + '（UTC' + sign + hh + (mm ? ':' + String(mm).padStart(2, '0')
 function getGanZhiAt(dateUTC) {
 let y = dateUTC.getUTCFullYear(), m = dateUTC.getUTCMonth() + 1, d = dateUTC.getUTCDate();
 let h = dateUTC.getUTCHours(), min = dateUTC.getUTCMinutes(), sec = dateUTC.getUTCSeconds();
+const ym = getYearMonthGanZhi(y, m, d, h, min);
 if (h === 23) {
 const nextDay = new Date(Date.UTC(y, m - 1, d + 1));
 y = nextDay.getUTCFullYear(); m = nextDay.getUTCMonth() + 1; d = nextDay.getUTCDate();
@@ -1540,7 +1541,6 @@ h = 0;
 }
 const solar = Solar.fromYmdHms(y, m, d, h, min, sec);
 const ec = solar.getLunar().getEightChar();
-const ym = getYearMonthGanZhi(y, m, d, h, min);
 return { yGZ: ym.yGZ, mGZ: ym.mGZ, dGZ: ec.getDay(), hGZ: ec.getTime() };
 }
 const HOUSE_DIRECTION = { 1:'北', 2:'西南', 3:'東', 4:'東南', 6:'西北', 7:'西', 8:'東北', 9:'南' };
@@ -5371,7 +5371,7 @@ document.getElementById('ly').textContent = lunar.getYear();
 document.getElementById('lm').textContent = String(Math.abs(lunar.getMonth())).padStart(2,'0');
 document.getElementById('ld').textContent = String(lunar.getDay()).padStart(2,'0');
 document.getElementById('lt').textContent = String(h * 100 + min).padStart(4,'0');
-const chartYM = getYearMonthGanZhi(lunarY, lunarM, lunarD, lunarH, min);
+const chartYM = getYearMonthGanZhi(y, m, d, h, min);
 const yGZ = chartYM.yGZ;
 const mGZ = chartYM.mGZ;
 const dGZ = ec.getDay();
@@ -5583,7 +5583,7 @@ const zs = applyZiShiAdjustment(y, m, d, h);
 try {
 const solar = Solar.fromYmdHms(zs.y, zs.m, zs.d, zs.h, mn, 0);
 const ec = solar.getLunar().getEightChar();
-const ym = getYearMonthGanZhi(zs.y, zs.m, zs.d, zs.h, mn, timeZone);
+const ym = getYearMonthGanZhi(y, m, d, h, mn, timeZone);
 const yGZ = ym.yGZ, mGZ = ym.mGZ, dGZ = ec.getDay(), hGZ = ec.getTime();
 return `${yGZ}　${mGZ}　${dGZ}　${hGZ}`;
 } catch (e) {
