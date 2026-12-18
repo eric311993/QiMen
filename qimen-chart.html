@@ -88,6 +88,11 @@ gtag('config', 'G-VKV3FP5CRB');</script>
         <div class="settings-status-note" id="settings-day-chart-kind-note"></div>
       </div>
       <div class="settings-section">
+        <div class="settings-section-title">日盤換遁</div>
+        <div class="settings-seg" id="settings-day-dun-switch"></div>
+        <div class="settings-status-note" id="settings-day-dun-switch-note"></div>
+      </div>
+      <div class="settings-section">
         <div class="settings-section-title">金函吉門顏色</div>
         <div class="jh-set-grid" id="settings-jh-gate-colors"></div>
       </div>
@@ -145,6 +150,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
           <li>「陽盤」：以太陽運行(節氣)與六十甲子為依據
             <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山）在設定頁切換，也可點盤頭「排盤」欄輪流切換（日盤／日家、月家四年／五年一元同）</span>
             <span class="help-indent">「日盤」：以日柱起盤；設定頁「日家種類」可改為金函日家（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）</span>
+            <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日盤換遁」選擇；交節當天的盤，標記欄顯示交節時刻</span>
             <span class="help-indent">「月家」：以月柱起盤</span>
             <span class="help-indent">「年家」：以年柱起盤</span>
           </li>
@@ -1088,7 +1094,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.18 v2';
+<script>const APP_VERSION = '2026.12.18 v3';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -1820,7 +1826,7 @@ yangInfo = getMonthWuXingJu(y, m, d, gz.yGZ);
 stemBranch = gz.dGZ.split('');
 const repH = rep.getUTCHours(), repMin = rep.getUTCMinutes();
 const dayZs = applyZiShiAdjustment(y, m, d, repH);
-yangInfo = getDayJu(dayZs.y, dayZs.m, dayZs.d, dayZs.h, repMin);
+yangInfo = getDayJu(dayZs.y, dayZs.m, dayZs.d, y, m, d, repH, repMin);
 }
 if (!yangInfo) return; 
 const chart = computeChart(yangInfo.solsticeType, yangInfo.chartNum, stemBranch);
@@ -2115,6 +2121,7 @@ try { localStorage.setItem(YANG_TIME_JU_METHOD_KEY, method); } catch (e) {}
 }
 }
 const SETTINGS_OPTION_NOTES = {
+dayDunSwitch: { exact: '冬至、夏至在交節時刻換遁', wholeDay: '冬至、夏至當天子時起換遁' },
 dayChartKind: { dailyJu: '每天一局，排法同時家', jinhan: '太乙九星一日一宮、八門三日一宮' },
 monthJuMethod: { branchGroup: '依年支換局，四年一元', fiveYearBlock: '依月柱甲子換局，五年一元' },
 spiritNameMode: { tigerTortoise: '陰陽遁都用白虎、玄武', bySolstice: '陽遁用勾陳、朱雀，陰遁用白虎、玄武', hookBird: '陰陽遁都用勾陳、朱雀' }
@@ -2139,7 +2146,9 @@ renderJuMethodButtons('settings-mingpan-ju-method', MING_PAN_JU_METHOD_LABEL, MI
 renderJuMethodButtons('settings-month-ju-method', MONTH_JU_METHOD_LABEL, MONTH_JU_METHOD, selectMonthJuMethodFromSettings);
 renderJuMethodButtons('settings-spirit-name-mode', SPIRIT_NAME_MODE_LABEL, SPIRIT_NAME_MODE, selectSpiritNameModeFromSettings);
 renderJuMethodButtons('settings-day-chart-kind', DAY_CHART_KIND_LABEL, DAY_CHART_KIND, selectDayChartKindFromSettings);
+renderJuMethodButtons('settings-day-dun-switch', DAY_DUN_SWITCH_LABEL, DAY_DUN_SWITCH, selectDayDunSwitchFromSettings);
 [['settings-day-chart-kind-note', SETTINGS_OPTION_NOTES.dayChartKind[DAY_CHART_KIND]],
+['settings-day-dun-switch-note', SETTINGS_OPTION_NOTES.dayDunSwitch[DAY_DUN_SWITCH]],
 ['settings-month-ju-method-note', SETTINGS_OPTION_NOTES.monthJuMethod[MONTH_JU_METHOD]],
 ['settings-spirit-name-mode-note', SETTINGS_OPTION_NOTES.spiritNameMode[SPIRIT_NAME_MODE]]].forEach(([id, text]) => {
 const el = document.getElementById(id);
@@ -2185,6 +2194,12 @@ if (kind === DAY_CHART_KIND) return;
 applyDayChartKind(kind, true);
 renderSettingsJuMethod();
 if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && document.getElementById('hb-qiju').textContent !== '—') castChart();
+}
+function selectDayDunSwitchFromSettings(mode) {
+if (mode === DAY_DUN_SWITCH) return;
+applyDayDunSwitch(mode, true);
+renderSettingsJuMethod();
+if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && !isJinhanDayChart() && document.getElementById('hb-qiju').textContent !== '—') castChart();
 }
 function selectMonthJuMethodFromSettings(method) {
 if (method === MONTH_JU_METHOD) return;
@@ -5580,19 +5595,65 @@ lastTime = dt.getTime();
 }
 return lastName;
 }
-const DAY_JU_ANCHOR = new Date(Date.UTC(2026, 7, 3)); 
-function getDayJu(y, m, d, h, min) {
-const solsticeType = getSolsticeTypePrecise(y, m, d, h, min); 
-if (!solsticeType) return null; 
-const target = new Date(Date.UTC(y, m - 1, d));
-const diffDays = Math.round((target - DAY_JU_ANCHOR) / 86400000);
-const nMod9 = ((diffDays % 9) + 9) % 9;
-const isYang = solsticeType === '陽';
+const DAY_DUN_SWITCH_KEY = 'qimenDayDunSwitch';
+const DAY_DUN_SWITCH_LABEL = { exact: '交節時刻', wholeDay: '交節當日' };
+let DAY_DUN_SWITCH = (function() {
+try {
+const saved = localStorage.getItem(DAY_DUN_SWITCH_KEY);
+return DAY_DUN_SWITCH_LABEL[saved] ? saved : 'exact';
+} catch (e) { return 'exact'; }
+})();
+function applyDayDunSwitch(mode, persist) {
+if (!DAY_DUN_SWITCH_LABEL[mode]) return;
+DAY_DUN_SWITCH = mode;
+if (persist) {
+try { localStorage.setItem(DAY_DUN_SWITCH_KEY, mode); } catch (e) {}
+}
+}
+const DAY_MS = 86400000;
+const JIAZI_DAY_REF = Date.UTC(2025, 11, 21);
+function _dayIndexInSixty(dayT) {
+return ((Math.round((dayT - JIAZI_DAY_REF) / DAY_MS) % 60) + 60) % 60;
+}
+function _solsticeDayOf(dt) {
+const zs = applyZiShiAdjustment(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), dt.getUTCHours());
+return Date.UTC(zs.y, zs.m - 1, zs.d);
+}
+function _listSolsticesAround(y) {
+const list = [];
+for (let yr = y - 1; yr <= y + 1; yr++) {
+const table = _yangLoadJieQiTableForYear(yr);
+['冬至', '夏至'].forEach(name => {
+const dt = table[name];
+if (dt && !list.some(s => s.time.getTime() === dt.getTime())) list.push({ name, time: dt, day: _solsticeDayOf(dt) });
+});
+}
+return list.sort((a, b) => a.time.getTime() - b.time.getTime());
+}
+function getDaySolsticeCrossing(dayY, dayM, dayD) {
+if (dayY < 1899) return null;
+const dayT = Date.UTC(dayY, dayM - 1, dayD);
+return _listSolsticesAround(dayY).find(s => s.day === dayT) || null;
+}
+function getDayJu(dayY, dayM, dayD, y, m, d, h, min, mode) {
+if (dayY < 1899) return null;
+const dayT = Date.UTC(dayY, dayM - 1, dayD);
+const atT = Date.UTC(y, m - 1, d, h, min || 0);
+const useWholeDay = (mode || DAY_DUN_SWITCH) === 'wholeDay';
+let governing = null;
+_listSolsticesAround(dayY).forEach(s => {
+if (useWholeDay ? s.day <= dayT : s.time.getTime() <= atT) governing = s;
+});
+if (!governing) return null;
+const gi = _dayIndexInSixty(governing.day);
+const anchorT = gi <= 29 ? governing.day - gi * DAY_MS : governing.day + (60 - gi) * DAY_MS;
+const k = ((Math.round((dayT - anchorT) / DAY_MS) % 9) + 9) % 9;
+const isYang = governing.name === '冬至';
 return {
-solsticeType,
-chartNum: isYang ? (1 + nMod9) : (9 - nMod9), 
-_verified: true, 
-_note: '局數公式已驗證（陰遁8組＋陽遁5組跨邊界實測資料）；陰陽遁判定已為分鐘級精度'
+solsticeType: isYang ? '陽' : '陰',
+chartNum: isYang ? (1 + k) : (9 - k),
+anchorDay: anchorT,
+isAdvanced: gi <= 29
 };
 }
 const EARTH_BRANCH_LIST = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
@@ -6392,7 +6453,7 @@ yangInfo = getYearSanYuanJu(y, m, d, yGZ);
 } else if (PLATE_SUBMODE === 'month') {
 yangInfo = getMonthWuXingJu(y, m, d, yGZ); 
 } else if (PLATE_SUBMODE === 'day') {
-yangInfo = getDayJu(lunarY, lunarM, lunarD, lunarH, min); 
+yangInfo = getDayJu(lunarY, lunarM, lunarD, y, m, d, h, min); 
 } else if (PLATE_SUBMODE === 'quick' && !MING_PAN_MODE) {
 yangInfo = getYangTimeChartInfo(y, m, d, h, min, 'intercalate');
 } else {
@@ -6482,8 +6543,10 @@ updatePlateSwitchCell();
 }
 if (markerEl) {
 const markerText = markerParts.filter(Boolean).join('·');
-markerEl.innerHTML = markerText
-? '<span style="color:#922b21">' + markerText + '</span>'
+const dayCrossing = (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day') ? getDaySolsticeCrossing(lunarY, lunarM, lunarD) : null;
+const crossingText = dayCrossing ? String(dayCrossing.time.getUTCHours()).padStart(2, '0') + ':' + String(dayCrossing.time.getUTCMinutes()).padStart(2, '0') + '交' + dayCrossing.name : '';
+markerEl.innerHTML = (markerText || crossingText)
+? (markerText ? '<span style="color:#922b21">' + markerText + '</span>' : '') + (markerText && crossingText ? '·' : '') + (crossingText ? '<span style="color:#333;font-weight:normal">' + crossingText + '</span>' : '')
 : '—';
 }
 [1,2,3,4,6,7,8,9].forEach(g => {
@@ -6664,6 +6727,7 @@ const juSuffix = (r.plateSubMode === 'time' && r.yangTimeJuMethod && r.yangTimeJ
 : (r.plateSubMode === 'month') ? '·' + MONTH_JU_METHOD_LABEL[r.monthJuMethod || 'fiveYearBlock']
 : '';
 if (r.plateSubMode === 'day' && r.dayChartKind === 'jinhan') return '陽盤·日家·金函';
+if (r.plateSubMode === 'day' && r.dayDunSwitch === 'wholeDay') return '陽盤·日·交節當日';
 if (r.plateSubMode === 'quick' && r.quickPick) return '陽盤·速斷·' + (r.quickPick.by === 'draw' ? '抽' : '報') + r.quickPick.num;
 return (subLabel[r.plateSubMode] || '陽盤') + juSuffix;
 }
@@ -6677,6 +6741,7 @@ applyYangTimeJuMethod(r.yangTimeJuMethod || 'intercalate', false);
 applyMonthJuMethod(r.monthJuMethod || 'fiveYearBlock', false);
 } else if (r.plateMode === 'yang' && r.plateSubMode === 'day') {
 applyDayChartKind(r.dayChartKind || 'dailyJu', false);
+applyDayDunSwitch(r.dayDunSwitch || 'exact', false);
 }
 if (targetMingPan) {
 if (!MING_PAN_MODE) toggleMingPan(); 
@@ -6719,6 +6784,7 @@ plateSubMode: PLATE_MODE === 'yang' ? PLATE_SUBMODE : null,
 yangTimeJuMethod: MING_PAN_MODE ? MING_PAN_JU_METHOD : ((PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time') ? YANG_TIME_JU_METHOD : null),
 monthJuMethod: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'month') ? MONTH_JU_METHOD : null,
 dayChartKind: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day') ? DAY_CHART_KIND : null,
+dayDunSwitch: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && DAY_CHART_KIND !== 'jinhan') ? DAY_DUN_SWITCH : null,
 quickPick: (isQuickMode() && QUICK_PICK) ? { num: QUICK_PICK.num, by: QUICK_PICK.by } : null,
 timeZone: getActiveTimeZone(),
 mingPanMode: MING_PAN_MODE, 
@@ -6786,6 +6852,7 @@ plateSubMode: item.plateSubMode,
 yangTimeJuMethod: item.yangTimeJuMethod || null,
 monthJuMethod: item.monthJuMethod || null,
 dayChartKind: item.dayChartKind || null,
+dayDunSwitch: item.dayDunSwitch || null,
 timeZone: item.timeZone || null,
 mingPanMode: item.mingPanMode,
 mingPanGender: item.mingPanGender
