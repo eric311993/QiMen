@@ -33,13 +33,17 @@ document.write('<script src="' + (window.__isNative ? 'lib/lunar.js' : 'https://
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="奇門通">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKV3FP5CRB"></script>
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+if (!window.__isNative) {
+(function(){
+var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-VKV3FP5CRB'; document.head.appendChild(g);
+var v = document.createElement('script'); v.defer = true; v.src = '/_vercel/insights/script.js'; document.head.appendChild(v);
+})();
 gtag('js', new Date());
-gtag('config', 'G-VKV3FP5CRB');</script>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+gtag('config', 'G-VKV3FP5CRB');
+}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <meta name="leaflet-css-slot" id="leaflet-css-slot">
@@ -120,6 +124,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
       <div class="settings-section">
         <div class="settings-section-title">說明</div>
         <button type="button" class="settings-btn is-secondary" onclick="closeSettingsPanel(); openHelpPanel();">使用說明</button>
+        <button type="button" class="settings-btn is-secondary" onclick="window.open('https://qimen.therootshollow.com/privacy.html', '_blank')">隱私權政策</button>
       </div>
       <div class="settings-version" id="settings-version"></div>
     </div>
@@ -224,12 +229,12 @@ gtag('config', 'G-VKV3FP5CRB');</script>
           <li>「出發」／「停止」：記錄走過的路徑並畫成紫色路徑線，跟藍色的起點→終點規劃路線分開顯示；
             錄製中鈕正上方會即時顯示已經走了多久；按「停止」後路徑線仍保留，再按「出發」會接續記錄
             （計時器也會接續累加，不會歸零）；「🗑」清除路徑需二次確認。離開全螢幕、
-            切到排盤畫面時，只要沒按「停止」就會持續在背景記錄，直到分頁關閉才會消失</li>
+            切到排盤畫面時，只要沒按「停止」就會持續在背景記錄，直到關閉頁面或 App 才會消失</li>
           <li>按「停止」時會跳出結果泡泡（距離、花費時間、主要朝向對應的門），可展開查看8個方位的完整
             分佈；此趟距離、花費時間、主要朝向與完整方位分佈也會存進歷史，按左上角「返回盤面」／「?」
-            旁的清單圖示查看（目前僅記錄本機瀏覽器，可整批清除）</li>
-          <li>「🧭」（試驗性功能）：設定終點後才會出現，點擊可選擇跳轉 Google Maps 或 Apple Maps 導航；
-            跳出去的期間，站內路徑記錄會因分頁被背景化而暫停，回來後才會恢復</li>
+            旁的清單圖示查看（只存在這台裝置，可整批清除）</li>
+          <li>「🧭」：設定終點後才會出現，點擊可選擇跳轉 Google Maps 或 Apple Maps 導航；
+            跳出去的期間，路徑記錄會暫停，回來後才會恢復</li>
           <li>「← 返回盤面」：離開全螢幕，回到九宮框地圖或排盤畫面</li>
         </ul>
       </div>
@@ -255,6 +260,7 @@ gtag('config', 'G-VKV3FP5CRB');</script>
             選好後一直有效，直到改回「跟隨裝置」。手動時區下按「現時」會帶入該時區的當下時間，
             排盤、奇門曆、命盤都以該時區計算。存紀錄時一併存下當時的時區，載入舊盤照舊盤的時區，不受設定影響</li>
           <li>「使用說明」：開啟本面板</li>
+          <li>「隱私權政策」：開啟奇門通的隱私權政策頁面</li>
           <li>面板底部顯示目前版本號</li>
         </ul>
       </div>
@@ -1094,7 +1100,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.21 v1';
+<script>const APP_VERSION = '2026.12.22 v1';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -7022,7 +7028,7 @@ renderRecordList();
   <script>if (window.__isNative) { var r = document.getElementById('support-coffee-row'); if (r) r.remove(); }</script>
   <div style="text-align:center;padding:0 20px 24px;font-family:'M PLUS Rounded 1c',sans-serif;font-size:11px;color:#bbb;letter-spacing:.05em;margin-top:6px">
     <span style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0">© 2026 Eric CH / <a id="footerStudio" href="https://www.therootshollow.com" target="_blank" style="color:inherit;text-decoration:none;">樹根樹洞</a>・<a href="https://instagram.com/eric.hypnotist" target="_blank" style="color:#bbb;text-decoration:none;display:inline-flex;align-items:center;gap:4px"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> @eric.hypnotist</a></span><br>
-    <a href="https://www.therootshollow.com" target="_blank" style="color:#bbb;text-decoration:none">www.therootshollow.com</a>
+    <a href="https://www.therootshollow.com" target="_blank" style="color:#bbb;text-decoration:none">www.therootshollow.com</a>・<a href="https://qimen.therootshollow.com/privacy.html" target="_blank" style="color:#bbb;text-decoration:none">隱私權政策</a>
   </div>
 </div>
 </div>
