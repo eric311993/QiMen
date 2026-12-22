@@ -1094,7 +1094,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.18 v3';
+<script>const APP_VERSION = '2026.12.21 v1';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -1168,7 +1168,7 @@ if (almanacLastResults) renderAlmanacResults(almanacLastResults);
 }
 function handleAreaReset(){
 if (currentMode === 'chart' && isQuickMode()) { quickReshuffle(); return; }
-if (currentMode === 'chart') { resetChart(); }
+if (currentMode === 'chart') { resetChart(); document.getElementById('year').focus(); }
 else { resetAlmanacInputs(); }
 }
 function handleAreaSubmit(){
