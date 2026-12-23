@@ -87,6 +87,17 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="settings-status-note">打開奇門通時顯示的盤式，下次打開生效</div>
       </div>
       <div class="settings-section">
+        <div class="settings-section-title">時區</div>
+        <select class="settings-select" id="settings-timezone-select" onchange="selectTimeZoneFromSettings(this.value)"></select>
+        <div class="settings-status-note" id="settings-timezone-note"></div>
+        <div class="settings-status-note">節氣依真實交節時刻換算為此時區；日柱、時柱依當地時間；夏令時間自動換算</div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">八神名稱</div>
+        <div class="settings-seg" id="settings-spirit-name-mode"></div>
+        <div class="settings-status-note" id="settings-spirit-name-mode-note"></div>
+      </div>
+      <div class="settings-section">
         <div class="settings-section-title">陽盤時家定局</div>
         <div class="settings-seg" id="settings-ju-method"></div>
         <div class="settings-status-note">影響陽盤時家、奇門曆、出行訣</div>
@@ -114,17 +125,6 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="settings-section-title">命盤定局</div>
         <div class="settings-seg" id="settings-mingpan-ju-method"></div>
         <div class="settings-status-note">獨立設定，不隨陽盤時家改變</div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title">八神名稱</div>
-        <div class="settings-seg" id="settings-spirit-name-mode"></div>
-        <div class="settings-status-note" id="settings-spirit-name-mode-note"></div>
-      </div>
-      <div class="settings-section">
-        <div class="settings-section-title">時區</div>
-        <select class="settings-select" id="settings-timezone-select" onchange="selectTimeZoneFromSettings(this.value)"></select>
-        <div class="settings-status-note" id="settings-timezone-note"></div>
-        <div class="settings-status-note">節氣依真實交節時刻換算為此時區；日柱、時柱依當地時間；夏令時間自動換算</div>
       </div>
       <div class="settings-section">
         <div class="settings-section-title">說明</div>
@@ -158,8 +158,8 @@ gtag('config', 'G-VKV3FP5CRB');
         <ul class="help-list">
           <li>「陰盤」：以月球運行(陰曆)為依據；在陽盤時，再點一次「陽盤」即切回陰盤</li>
           <li>「陽盤」：以太陽運行(節氣)與六十甲子為依據
-            <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山）在設定頁切換，也可點盤頭「排盤」欄輪流切換（日盤／日家、月家四年／五年一元同）</span>
-            <span class="help-indent">「日盤」：以日柱起盤；設定頁「日家種類」可改為金函日家（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）</span>
+            <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山）在設定頁選擇，會一直記住</span>
+            <span class="help-indent">「日盤」：以日柱起盤；設定頁「日家種類」可改為金函日家（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）；點盤頭「排盤」欄可臨時切換兩種日家，下次打開回到設定頁的選擇</span>
             <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日盤換遁」選擇；交節當天的盤，標記欄顯示交節時刻</span>
             <span class="help-indent">「月家」：以月柱起盤</span>
             <span class="help-indent">「年家」：以年柱起盤</span>
@@ -261,7 +261,7 @@ gtag('config', 'G-VKV3FP5CRB');
           <li class="help-iap">「管理訂閱」：僅訂閱類方案（月繳／年繳）顯示，導去 App Store 系統畫面處理取消／變更；
             終身買斷沒有訂閱可管理，不會顯示這顆按鈕</li>
           <li class="help-iap">「恢復購買」：換機或重灌後，主動比對這台裝置已購買的紀錄</li>
-          <li>「預設盤式」：打開奇門通時顯示的盤式，可選陰盤（預設）、陽盤、速斷或命盤，下次打開生效</li>
+          <li>「預設盤式」：打開奇門通時顯示的盤式，可選陽盤、陰盤（預設）、速斷或命盤，下次打開生效</li>
           <li>「時區」：預設「跟隨裝置」；也可手動選城市（依目前時差排序，夏令時間自動換算），
             選好後一直有效，直到改回「跟隨裝置」。手動時區下按「現時」會帶入該時區的當下時間，
             排盤、奇門曆、命盤都以該時區計算。存紀錄時一併存下當時的時區，載入舊盤照舊盤的時區，不受設定影響</li>
@@ -1106,7 +1106,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.22 v2';
+<script>const APP_VERSION = '2026.12.23 v1';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2153,7 +2153,7 @@ wrap.appendChild(btn);
 });
 }
 const DEFAULT_PLATE_KEY = 'qimenDefaultPlate';
-const DEFAULT_PLATE_LABEL = { yin: '陰盤', yang: '陽盤', quick: '速斷', mingPan: '命盤' };
+const DEFAULT_PLATE_LABEL = { yang: '陽盤', yin: '陰盤', quick: '速斷', mingPan: '命盤' };
 let DEFAULT_PLATE = (function() {
 try {
 const saved = localStorage.getItem(DEFAULT_PLATE_KEY);
@@ -2177,9 +2177,9 @@ renderJuMethodButtons('settings-ju-method', YANG_TIME_JU_METHOD_LABEL, YANG_TIME
 renderJuMethodButtons('settings-mingpan-ju-method', MING_PAN_JU_METHOD_LABEL, MING_PAN_JU_METHOD, selectMingPanJuMethodFromSettings);
 renderJuMethodButtons('settings-month-ju-method', MONTH_JU_METHOD_LABEL, MONTH_JU_METHOD, selectMonthJuMethodFromSettings);
 renderJuMethodButtons('settings-spirit-name-mode', SPIRIT_NAME_MODE_LABEL, SPIRIT_NAME_MODE, selectSpiritNameModeFromSettings);
-renderJuMethodButtons('settings-day-chart-kind', DAY_CHART_KIND_LABEL, DAY_CHART_KIND, selectDayChartKindFromSettings);
+renderJuMethodButtons('settings-day-chart-kind', DAY_CHART_KIND_LABEL, getDefaultDayChartKind(), selectDayChartKindFromSettings);
 renderJuMethodButtons('settings-day-dun-switch', DAY_DUN_SWITCH_LABEL, DAY_DUN_SWITCH, selectDayDunSwitchFromSettings);
-[['settings-day-chart-kind-note', SETTINGS_OPTION_NOTES.dayChartKind[DAY_CHART_KIND]],
+[['settings-day-chart-kind-note', SETTINGS_OPTION_NOTES.dayChartKind[getDefaultDayChartKind()] + '；點盤頭可臨時切換'],
 ['settings-day-dun-switch-note', SETTINGS_OPTION_NOTES.dayDunSwitch[DAY_DUN_SWITCH]],
 ['settings-month-ju-method-note', SETTINGS_OPTION_NOTES.monthJuMethod[MONTH_JU_METHOD]],
 ['settings-spirit-name-mode-note', SETTINGS_OPTION_NOTES.spiritNameMode[SPIRIT_NAME_MODE]]].forEach(([id, text]) => {
@@ -2221,9 +2221,18 @@ applyJinhanGateColor(gate, color);
 renderSettingsJuMethod();
 if (JINHAN_BOARD_ACTIVE && isJinhanDayChart()) castChart();
 }
+function getDefaultDayChartKind() {
+try {
+const saved = localStorage.getItem(DAY_CHART_KIND_KEY);
+return DAY_CHART_KIND_LABEL[saved] ? saved : 'dailyJu';
+} catch (e) { return DAY_CHART_KIND; }
+}
 function selectDayChartKindFromSettings(kind) {
-if (kind === DAY_CHART_KIND) return;
-applyDayChartKind(kind, true);
+if (kind === DAY_CHART_KIND && kind === getDefaultDayChartKind()) return;
+switchDayChartKind(kind, true);
+}
+function switchDayChartKind(kind, persist) {
+applyDayChartKind(kind, persist);
 renderSettingsJuMethod();
 if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && document.getElementById('hb-qiju').textContent !== '—') castChart();
 }
@@ -5458,9 +5467,7 @@ const el = document.getElementById('hb-fuyin');
 if (!el) return;
 let action = null;
 if (!MING_PAN_MODE && PLATE_MODE === 'yang' && el.textContent !== '—') {
-if (PLATE_SUBMODE === 'time') action = () => selectJuMethodFromSettings(nextLabelKey(YANG_TIME_JU_METHOD_LABEL, YANG_TIME_JU_METHOD));
-else if (PLATE_SUBMODE === 'day') action = () => selectDayChartKindFromSettings(nextLabelKey(DAY_CHART_KIND_LABEL, DAY_CHART_KIND));
-else if (PLATE_SUBMODE === 'month') action = () => selectMonthJuMethodFromSettings(nextLabelKey(MONTH_JU_METHOD_LABEL, MONTH_JU_METHOD));
+if (PLATE_SUBMODE === 'day') action = () => switchDayChartKind(nextLabelKey(DAY_CHART_KIND_LABEL, DAY_CHART_KIND), false);
 }
 el.classList.toggle('hb-switch', !!action);
 el.onclick = action;
