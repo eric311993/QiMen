@@ -274,7 +274,7 @@ gtag('config', 'G-VKV3FP5CRB');
             <span class="help-indent">「月家」：以月柱起盤；定局（四年一元／五年一元）在設定頁選擇，點盤頭「排盤」欄可臨時切換</span>
             <span class="help-indent">「年家」：以年柱起盤</span>
           </li>
-          <li>「速斷」：九宮奇門報數取宮，預設用陽盤時家置閏，設定頁「速斷」可改用陰盤，計分方式相同，按鈕會顯示目前用哪一種；翻盤後點盤頭「排盤」欄可臨時切換，取的數不變，下次起盤回到設定頁的選擇。進入後盤面先蓋住，1–9 隨機放在九格（含中宮），原「重置」鍵在速斷中變成「亂序」，可手動重新打亂數字位置。取數有兩種模式：「隨機抽數」（預設）按「起盤」後跑馬燈抽出數字；「點格報數」點選一格（再點一次取消）後按「起盤」，在抽數模式下直接點格也會切到點格報數。報 5 取坤二。以輸入欄的時間開盤（同其他盤，按「現時」帶入當下時間；離開速斷請點「速斷」或「陽盤」），盤頭與盤面一起翻開，取到的宮以橘框標示；盤頭「吉分」與下方結果列顯示分數，結果列的吉凶符號可點看意義。翻盤後再按「起盤」即蓋盤、亂序並重新取數（隨機抽數模式會直接再抽一次）。字色金為吉、紅為凶、黑為不吉不凶（與出行訣一致；書上為紅吉綠凶）；任一凶符號（白虎、天蓬、天芮、死門、庚、空亡）即判凶，否則加分：值符、太陰、六合、九天、天輔、天心、天任各 20，休生開門 40，乙丙丁戊每字 10。只看取到的宮，不看四害與宮位</li>
+          <li>「速斷」：九宮奇門報數取宮，預設用陽盤時家置閏，設定頁「速斷」可改用陰盤，計分方式相同，按鈕與盤頭會顯示目前用哪一種。兩種盤的結果不同，請選定一種使用。進入後盤面先蓋住，1–9 隨機放在九格（含中宮），原「重置」鍵在速斷中變成「亂序」，可手動重新打亂數字位置。取數有兩種模式：「隨機抽數」（預設）按「起盤」後跑馬燈抽出數字；「點格報數」點選一格（再點一次取消）後按「起盤」，在抽數模式下直接點格也會切到點格報數。報 5 取坤二。以輸入欄的時間開盤（同其他盤，按「現時」帶入當下時間；離開速斷請點「速斷」或「陽盤」），盤頭與盤面一起翻開，取到的宮以橘框標示；盤頭「吉分」與下方結果列顯示分數，結果列的吉凶符號可點看意義。翻盤後再按「起盤」即蓋盤、亂序並重新取數（隨機抽數模式會直接再抽一次）。字色金為吉、紅為凶、黑為不吉不凶（與出行訣一致；書上為紅吉綠凶）；任一凶符號（白虎、天蓬、天芮、死門、庚、空亡）即判凶，否則加分：值符、太陰、六合、九天、天輔、天心、天任各 20，休生開門 40，乙丙丁戊每字 10。只看取到的宮，不看四害與宮位</li>
           <li>「命盤」：九宮奇門論命（十二宮＋大限）；只看本命局，用陽盤或陰盤排即可
             <span class="help-indent">「時區・＿＿」：選出生地的時區，會記住上次的選擇，不影響設定頁的時區；當年若有夏令時間會自動計入交節換算</span>
             <span class="help-indent">「真太陽時」：點開選出生地（列出所選時區裡的地方），依當地經度換算；選「不用真太陽時」取消。找不到出生地就選最近的；各派看法不同，預設不用，國外出生或出生時有夏令時間的人可以兩種都排來對照；換算後的時間顯示在盤頭「農曆」列（藍字）</span></li>
@@ -1230,7 +1230,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.23 v17';
+<script>const APP_VERSION = '2026.12.23 v18';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2825,12 +2825,6 @@ renderSettingsJuMethod();
 updatePlateButtons();
 if (isQuickMode() && previous !== plate) recastKeepingQuickPick();
 }
-function switchQuickPlateOnce() {
-if (!isQuickMode() || !QUICK_PICK) return;
-QUICK_PLATE_OVERRIDE = nextLabelKey(QUICK_PLATE_LABEL, getActiveQuickPlate());
-updatePlateButtons();
-recastKeepingQuickPick();
-}
 function recastKeepingQuickPick() {
 const pick = isQuickMode() ? QUICK_PICK : null;
 if (isQuickMode() && !pick) return;
@@ -2896,7 +2890,7 @@ renderJuMethodButtons('settings-day-dun-switch', DAY_DUN_SWITCH_LABEL, DAY_DUN_S
 [['settings-plate-layout-note', SETTINGS_OPTION_NOTES.plateLayout[PLATE_LAYOUT] + '\n影響陽盤時家、奇門曆、出行訣'],
 ['settings-day-chart-kind-note', SETTINGS_OPTION_NOTES.dayChartKind[getDefaultDayChartKind()] + '\n點盤頭可臨時切換'],
 ['settings-day-dun-switch-note', SETTINGS_OPTION_NOTES.dayDunSwitch[DAY_DUN_SWITCH]],
-['settings-quick-plate-note', SETTINGS_OPTION_NOTES.quickPlate[QUICK_PLATE] + '\n計分方式相同，點盤頭可臨時切換'],
+['settings-quick-plate-note', SETTINGS_OPTION_NOTES.quickPlate[QUICK_PLATE] + '\n計分方式相同，但結果會不同'],
 ['settings-month-ju-method-note', SETTINGS_OPTION_NOTES.monthJuMethod[getDefaultMonthJuMethod()] + '\n點盤頭可臨時切換'],
 ['settings-spirit-name-mode-note', SETTINGS_OPTION_NOTES.spiritNameMode[SPIRIT_NAME_MODE]]].forEach(([id, text]) => {
 const el = document.getElementById(id);
@@ -6246,7 +6240,6 @@ if (!MING_PAN_MODE && PLATE_MODE === 'yang' && el.textContent !== '—') {
 if (PLATE_SUBMODE === 'time') action = () => switchYangTimeJuMethod(nextLabelKey(YANG_TIME_JU_METHOD_LABEL, YANG_TIME_JU_METHOD), false);
 else if (PLATE_SUBMODE === 'month') action = () => switchMonthJuMethod(nextLabelKey(MONTH_JU_METHOD_LABEL, MONTH_JU_METHOD), false);
 else if (PLATE_SUBMODE === 'day') action = () => switchDayChartKind(nextLabelKey(DAY_CHART_KIND_LABEL, DAY_CHART_KIND), false);
-else if (PLATE_SUBMODE === 'quick') action = switchQuickPlateOnce;
 }
 el.classList.toggle('hb-switch', !!action);
 el.onclick = action;
