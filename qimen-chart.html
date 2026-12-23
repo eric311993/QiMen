@@ -1175,7 +1175,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.23 v7';
+<script>const APP_VERSION = '2026.12.23 v8';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -5856,12 +5856,23 @@ if (raw.hasOwnProperty(name)) table[name] = _toActiveZoneClock(_yangParseSolarTo
 _yangJieQiTableCache[y] = table;
 return table;
 }
+const _intercalationJieqiCache = {};
+function _loadIntercalationJieqiTable(y) {
+if (_intercalationJieqiCache[y]) return _intercalationJieqiCache[y];
+const raw = Lunar.fromYmd(y, 6, 15).getJieQiTable();
+const table = {};
+for (const name in raw) {
+if (raw.hasOwnProperty(name)) table[name] = _yangParseSolarToDate(raw[name]);
+}
+_intercalationJieqiCache[y] = table;
+return table;
+}
 function _yangGetRealJieqiDate(cycleIndex, nearDate){
 const simpName = YANG_CYCLE_SIMP[cycleIndex];
 const y = nearDate.getUTCFullYear();
 let best = null, bestDist = Infinity;
 [y-1, y, y+1].forEach(yr => {
-const table = _yangLoadJieQiTableForYear(yr);
+const table = _loadIntercalationJieqiTable(yr);
 if (table[simpName]) {
 const dist = Math.abs(table[simpName].getTime() - nearDate.getTime());
 if (dist < bestDist) { bestDist = dist; best = table[simpName]; }
