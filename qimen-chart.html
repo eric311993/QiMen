@@ -165,6 +165,17 @@ gtag('config', 'G-VKV3FP5CRB');
       </div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
+          <span class="settings-fold-title">時家真太陽時</span>
+          <span class="settings-fold-value"></span>
+          <span class="settings-fold-arrow"></span>
+        </button>
+        <div class="settings-fold-body">
+          <select class="settings-select" id="settings-solar-place" aria-label="時家真太陽時所在地" onchange="selectTimeSolarPlaceFromSettings(this.value)"></select>
+          <div class="settings-status-note">依所在地經度與季節換算時辰<br>找不到所在地，選最近的即可<br>影響陽盤時家、奇門曆時盤、出行訣<br>盤頭「農曆」列的藍字是換算後的時間</div>
+        </div>
+      </div>
+      <div class="settings-section settings-fold">
+        <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
           <span class="settings-fold-title">日家種類</span>
           <span class="settings-fold-value"></span>
           <span class="settings-fold-arrow"></span>
@@ -249,6 +260,7 @@ gtag('config', 'G-VKV3FP5CRB');
             <span class="help-indent">「星飛門轉」：只有九星飛九宮，其餘同轉盤；中宮寄坤二，飛入中宮的星併入坤二參看</span>
             <span class="help-indent">「星門皆飛」：九星、天盤干、八門飛，門不入中宮；八神用轉的</span>
             <span class="help-indent">三種飛法不標星反；飛盤、星門皆飛也不標門反、不顯示九宮格外圍的天干。選用神看十二長生時，中宮內容會暫時隱藏</span></li>
+          <li>時家真太陽時：設定頁可選所在地，預設不用；依經度與季節把鐘錶時間換算成當地太陽時間，再定日柱、時柱與局數。輸入的時間照鐘錶，換算後的時間顯示在盤頭「農曆」列（藍字）；影響陽盤時家、奇門曆時盤與出行訣，奇門曆列出的時段仍是鐘錶時間。可選的地方依設定頁的時區而定；命盤另有自己的真太陽時</li>
           <li>神煞設定：設定頁可選白虎玄武（預設）、勾陳朱雀或隨陰陽遁（陽遁勾陳朱雀、陰遁白虎玄武）；只改名稱，位置與出行訣判斷不變</li>
         </ul>
         <div class="help-section-title">用神／十二長生</div>
@@ -1193,7 +1205,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.23 v10';
+<script>const APP_VERSION = '2026.12.23 v11';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2038,6 +2050,56 @@ const TIME_ZONE_PARENT = {
 'Europe/Budapest': 'Europe/Paris'
 };
 let CHART_TIME_BASIS_OVERRIDE = null;
+const TIME_SOLAR_PLACE_KEY = 'qimenTimeSolarPlace';
+let TIME_SOLAR_PLACE = (function() {
+try {
+const saved = localStorage.getItem(TIME_SOLAR_PLACE_KEY);
+return TIME_PLACE_CHOICES.some(c => c[0] === saved) ? saved : null;
+} catch (e) { return null; }
+})();
+function getTimeSolarPlace(timeZone) {
+if (!TIME_SOLAR_PLACE) return null;
+const places = listPlacesForTimeZone(timeZone);
+if (!places.length) return null;
+const hit = places.find(c => c[0] === TIME_SOLAR_PLACE);
+return hit ? { name: hit[0], lon: hit[1] } : getActivePlace(timeZone);
+}
+function usesTimeChartClock() {
+if (_forcedBasisPlate) return _forcedBasisPlate === 'yangTime';
+return currentMode === 'chart' && !MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time';
+}
+function renderSettingsSolarPlace() {
+const sel = document.getElementById('settings-solar-place');
+if (!sel) return;
+const zone = getSettingTimeZone();
+const place = getTimeSolarPlace(zone);
+sel.innerHTML = '';
+sel.appendChild(new Option('不用真太陽時', ''));
+const group = document.createElement('optgroup');
+group.label = '用真太陽時，選所在地';
+listPlacesForTimeZone(zone).forEach(c => group.appendChild(new Option(c[0], c[0])));
+sel.appendChild(group);
+sel.value = place ? place.name : '';
+updateSettingsFoldValues();
+}
+function selectTimeSolarPlaceFromSettings(name) {
+TIME_SOLAR_PLACE = name || null;
+try {
+if (TIME_SOLAR_PLACE) localStorage.setItem(TIME_SOLAR_PLACE_KEY, TIME_SOLAR_PLACE);
+else localStorage.removeItem(TIME_SOLAR_PLACE_KEY);
+} catch (e) {}
+renderSettingsSolarPlace();
+if (currentMode === 'almanac') {
+almanacLastResults = null;
+const resultsBox = document.getElementById('almanac-results');
+if (resultsBox) resultsBox.innerHTML = '';
+return;
+}
+if (!usesTimeChartClock()) return;
+CHART_TIME_ZONE_OVERRIDE = null;
+CHART_TIME_BASIS_OVERRIDE = null;
+if (document.getElementById('hb-qiju').textContent !== '—') castChart();
+}
 const MING_PAN_PLACE_KEY = 'qimenBirthPlace';
 let MING_PAN_PLACE = (function() {
 try {
@@ -2130,12 +2192,14 @@ return hit ? { name: hit[0], lon: hit[1] } : { name: null, lon: getStandardOffse
 }
 function getActiveClock() {
 const tz = getActiveTimeZone();
-if (CHART_TIME_BASIS_OVERRIDE) return { tz, basis: CHART_TIME_BASIS_OVERRIDE.basis, lon: CHART_TIME_BASIS_OVERRIDE.lon };
+if (CHART_TIME_BASIS_OVERRIDE && !_forcedBasisPlate && (!CHART_TIME_BASIS_OVERRIDE.timeOnly || usesTimeChartClock())) return { tz, basis: CHART_TIME_BASIS_OVERRIDE.basis, lon: CHART_TIME_BASIS_OVERRIDE.lon };
 if (usesBirthPlace()) {
 const birth = getBirthPlace();
 return { tz, basis: birth.name ? 'solar' : 'clock', lon: birth.lon };
 }
-const plate = _forcedBasisPlate || (PLATE_MODE === 'yang' ? 'yang' : 'yin');
+const solarPlace = usesTimeChartClock() ? getTimeSolarPlace(tz) : null;
+if (solarPlace) return { tz, basis: 'solar', lon: solarPlace.lon };
+const plate = PLATE_MODE === 'yang' || _forcedBasisPlate ? 'yang' : 'yin';
 const basis = TIME_BASIS[plate];
 return { tz, basis, lon: basis === 'solar' ? getActivePlace(tz).lon : null };
 }
@@ -2143,9 +2207,9 @@ function clockForRecord(r) {
 const solar = r.timeBasis === 'solar' && isFinite(r.longitude) && r.longitude !== null;
 return { tz: r.timeZone || LEGACY_TIME_ZONE, basis: solar ? 'solar' : (r.timeBasis === 'standard' ? 'standard' : 'clock'), lon: solar ? +r.longitude : null };
 }
-function withYangClock(fn) {
+function withYangClock(fn, plateType) {
 const prev = _forcedBasisPlate;
-_forcedBasisPlate = 'yang';
+_forcedBasisPlate = plateType === 'time' ? 'yangTime' : 'yang';
 try { return fn(); } finally { _forcedBasisPlate = prev; }
 }
 function equationOfTimeMinutes(ms) {
@@ -2208,6 +2272,7 @@ rows.sort((a, b) => a.off - b.off || a.i - b.i);
 rows.forEach(r => { html += '<option value="' + r.tz + '">' + formatUtcOffset(r.off) + ' ' + r.name + '</option>'; });
 sel.innerHTML = html;
 sel.value = USER_TIME_ZONE || '';
+renderSettingsSolarPlace();
 updateSettingsFoldValues();
 }
 function selectTimeZoneFromSettings(value) {
@@ -2406,7 +2471,7 @@ chart, hits
 return results;
 }
 function lookupChart(params) {
-return withYangClock(() => lookupChartInClock(params, getActiveClock()));
+return withYangClock(() => lookupChartInClock(params, getActiveClock()), params.plateType);
 }
 function lookupChartInClock(params, clock) {
 const range = params.plateType === 'time' ? { startDT: params.startDT, endDT: params.endDT }
@@ -2713,6 +2778,7 @@ document.querySelectorAll('#settings-overlay .settings-fold').forEach(fold => {
 const value = fold.querySelector('.settings-fold-value');
 const active = fold.querySelector('.settings-seg button.active');
 if (active) value.textContent = active.textContent;
+else if (fold.querySelector('#settings-solar-place')) value.textContent = fold.querySelector('#settings-solar-place').value || '不用';
 else if (fold.querySelector('#settings-timezone-select')) {
 const fromRecord = CHART_TIME_ZONE_OVERRIDE && CHART_TIME_ZONE_OVERRIDE !== getSettingTimeZone();
 value.textContent = fromRecord ? '紀錄的時區' : (USER_TIME_ZONE ? timeZoneShortLabel(USER_TIME_ZONE) : '跟隨裝置');
@@ -7432,6 +7498,12 @@ const el = document.getElementById('rec-msg');
 el.textContent = text;
 el.className = 'rec-msg' + (type ? ' ' + type : '');
 }
+function getActiveSolarPlaceName() {
+const clock = getActiveClock();
+if (clock.basis !== 'solar' || !usesTimeChartClock()) return null;
+const hit = listPlacesForTimeZone(clock.tz).find(c => c[1] === clock.lon && (!TIME_SOLAR_PLACE || CHART_TIME_BASIS_OVERRIDE || c[0] === getTimeSolarPlace(clock.tz).name));
+return hit ? hit[0] : null;
+}
 function timeZoneTagForRecord(r) {
 if (!r.timeZone || r.timeZone === LEGACY_TIME_ZONE || !isValidTimeZone(r.timeZone)) return '';
 if (r.mingPanMode && r.birthPlace) return '出生地：' + escapeHtml(r.birthPlace);
@@ -7514,6 +7586,7 @@ timeZone: getActiveTimeZone(),
 timeBasis: getActiveClock().basis,
 longitude: getActiveClock().lon,
 birthPlace: (MING_PAN_MODE && !CHART_TIME_ZONE_OVERRIDE) ? getBirthPlace().name : null,
+solarPlace: getActiveSolarPlaceName(),
 mingPanMode: MING_PAN_MODE, 
 mingPanGender: MING_PAN_MODE ? MING_PAN_GENDER : null 
 };
@@ -7585,6 +7658,7 @@ timeZone: item.timeZone || null,
 timeBasis: TIME_BASIS_LABEL[item.timeBasis] ? item.timeBasis : null,
 longitude: (typeof item.longitude === 'number' && Math.abs(item.longitude) <= 180) ? item.longitude : null,
 birthPlace: TIME_PLACE_CHOICES.some(c => c[0] === item.birthPlace && c[2] === item.timeZone) ? item.birthPlace : null,
+solarPlace: TIME_PLACE_CHOICES.some(c => c[0] === item.solarPlace) ? item.solarPlace : null,
 mingPanMode: item.mingPanMode,
 mingPanGender: item.mingPanGender
 });
@@ -7622,7 +7696,7 @@ const timeHtml = timeGrid
 : `<div class="rec-item-time">${r.chartTime}</div>`;
 const checked = selectedRecordIds.has(r.id) ? 'checked' : '';
 const recordBasis = clockForRecord(r).basis;
-const zoneTag = [timeZoneTagForRecord(r), recordBasis === 'clock' ? '' : TIME_BASIS_LABEL[recordBasis]].filter(Boolean).join('　');
+const zoneTag = [timeZoneTagForRecord(r), recordBasis === 'clock' ? '' : TIME_BASIS_LABEL[recordBasis] + (r.solarPlace ? '・' + escapeHtml(r.solarPlace) : '')].filter(Boolean).join('　');
 return `<div class="rec-item${selectedRecordIds.has(r.id) ? ' is-selected' : ''}" id="rec-item-${r.id}">
       <input type="checkbox" class="rec-item-select" ${checked} onchange="toggleRecordSelect(${r.id}, this.checked)" aria-label="選取此筆紀錄">
       ${timeHtml}
@@ -7711,7 +7785,7 @@ document.getElementById('minute').value = m[5];
 restorePlateModeForRecord(r); 
 const recordClock = clockForRecord(r);
 CHART_TIME_ZONE_OVERRIDE = recordClock.tz;
-CHART_TIME_BASIS_OVERRIDE = { basis: recordClock.basis, lon: recordClock.lon };
+CHART_TIME_BASIS_OVERRIDE = { basis: recordClock.basis, lon: recordClock.lon, timeOnly: !r.mingPanMode && r.plateMode === 'yang' && (r.plateSubMode || 'time') === 'time' };
 if (r.mingPanMode) {
 if (r.timeZone && r.timeZone !== LEGACY_TIME_ZONE && isValidTimeZone(r.timeZone) && (recordClock.basis === 'clock' || r.birthPlace)) {
 CHART_TIME_ZONE_OVERRIDE = null;
