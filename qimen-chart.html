@@ -59,7 +59,6 @@ gtag('config', 'G-VKV3FP5CRB');
 .settings-fold-head{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0;border:none;background:none;font-family:inherit;font-size:13px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .settings-fold-title{flex:none;color:#333}
 .settings-fold-value{flex:1;min-width:0;text-align:right;color:#999;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.settings-fold-body .settings-fold-subtitle{margin:16px 0 6px}
 .settings-fold-body .jh-set-grid{margin-bottom:0}
 .settings-fold-body .settings-status-note{white-space:pre-line;line-height:1.5}
 .settings-fold-arrow{flex:none;width:7px;height:7px;margin:0 3px 3px 0;border-right:1.5px solid #bbb;border-bottom:1.5px solid #bbb;transform:rotate(45deg);transition:transform .2s}
@@ -144,10 +143,10 @@ gtag('config', 'G-VKV3FP5CRB');
           <div class="settings-status-note" id="settings-spirit-name-mode-note"></div>
         </div>
       </div>
-      <div class="settings-group-title">各盤排法</div>
+      <div class="settings-group-title">陽盤時家</div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
-          <span class="settings-fold-title">陽盤時家定局</span>
+          <span class="settings-fold-title">定局</span>
           <span class="settings-fold-value"></span>
           <span class="settings-fold-arrow"></span>
         </button>
@@ -159,7 +158,7 @@ gtag('config', 'G-VKV3FP5CRB');
       </div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
-          <span class="settings-fold-title">時家盤面起法</span>
+          <span class="settings-fold-title">盤面起法</span>
           <span class="settings-fold-value"></span>
           <span class="settings-fold-arrow"></span>
         </button>
@@ -168,25 +167,43 @@ gtag('config', 'G-VKV3FP5CRB');
           <div class="settings-status-note" id="settings-plate-layout-note"></div>
         </div>
       </div>
+      <div class="settings-group-title">日盤</div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
-          <span class="settings-fold-title">日家種類</span>
+          <span class="settings-fold-title">種類</span>
           <span class="settings-fold-value"></span>
           <span class="settings-fold-arrow"></span>
         </button>
         <div class="settings-fold-body">
           <div class="settings-seg" id="settings-day-chart-kind"></div>
           <div class="settings-status-note" id="settings-day-chart-kind-note"></div>
-          <div class="settings-section-title settings-fold-subtitle">日盤換遁</div>
-          <div class="settings-seg" id="settings-day-dun-switch"></div>
-          <div class="settings-status-note" id="settings-day-dun-switch-note"></div>
-          <div class="settings-section-title settings-fold-subtitle">金函吉門顏色</div>
-          <div class="jh-set-grid" id="settings-jh-gate-colors"></div>
         </div>
       </div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
-          <span class="settings-fold-title">月家定局</span>
+          <span class="settings-fold-title">換遁</span>
+          <span class="settings-fold-value"></span>
+          <span class="settings-fold-arrow"></span>
+        </button>
+        <div class="settings-fold-body">
+          <div class="settings-seg" id="settings-day-dun-switch"></div>
+          <div class="settings-status-note" id="settings-day-dun-switch-note"></div>
+        </div>
+      </div>
+      <div class="settings-section settings-fold" id="settings-jh-gate-fold">
+        <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
+          <span class="settings-fold-title">金函吉門顏色</span>
+          <span class="settings-fold-value"></span>
+          <span class="settings-fold-arrow"></span>
+        </button>
+        <div class="settings-fold-body">
+          <div class="jh-set-grid" id="settings-jh-gate-colors"></div>
+        </div>
+      </div>
+      <div class="settings-group-title">月家</div>
+      <div class="settings-section settings-fold">
+        <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
+          <span class="settings-fold-title">定局</span>
           <span class="settings-fold-value"></span>
           <span class="settings-fold-arrow"></span>
         </button>
@@ -195,9 +212,10 @@ gtag('config', 'G-VKV3FP5CRB');
           <div class="settings-status-note" id="settings-month-ju-method-note"></div>
         </div>
       </div>
+      <div class="settings-group-title">命盤</div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
-          <span class="settings-fold-title">命盤定局</span>
+          <span class="settings-fold-title">定局</span>
           <span class="settings-fold-value"></span>
           <span class="settings-fold-arrow"></span>
         </button>
@@ -239,8 +257,8 @@ gtag('config', 'G-VKV3FP5CRB');
           <li>「陰盤」：以月球運行(陰曆)為依據；在陽盤時，再點一次「陽盤」即切回陰盤</li>
           <li>「陽盤」：以太陽運行(節氣)與六十甲子為依據
             <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山／十時一局）在設定頁選擇，會一直記住；點盤頭「排盤」欄可臨時切換，下次打開回到設定頁的選擇，奇門曆不受影響；目前用的定局顯示在按鈕上（例：時家・置閏）</span>
-            <span class="help-indent">「日盤」：以日柱起盤；設定頁「日家種類」可改為金函日家（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）；點盤頭「排盤」欄可臨時切換兩種日家，下次打開回到設定頁的選擇</span>
-            <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日家種類」裡的「日盤換遁」選擇；交節當天的盤，標記欄顯示交節時刻</span>
+            <span class="help-indent">「日盤」：以日柱起盤；設定頁「日盤」的「種類」可改為金函日家（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）；點盤頭「排盤」欄可臨時切換兩種日家，下次打開回到設定頁的選擇</span>
+            <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日盤」的「換遁」選擇；交節當天的盤，標記欄顯示交節時刻</span>
             <span class="help-indent">「月家」：以月柱起盤；定局（四年一元／五年一元）在設定頁選擇，點盤頭「排盤」欄可臨時切換</span>
             <span class="help-indent">「年家」：以年柱起盤</span>
           </li>
@@ -346,6 +364,7 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="help-section-title">設定</div>
         <ul class="help-list">
           <li>標題列左上角齒輪圖示：開啟設定面板；各項平時收起，右側顯示目前的選擇，點一下展開或收起</li>
+          <li>分成一般、陽盤時家、日盤、月家、命盤五組；「金函吉門顏色」在日盤種類選金函日家時才出現</li>
           <li class="help-iap">「訂閱狀態」：顯示目前方案（未訂閱／月繳／年繳／終身）</li>
           <li class="help-iap">「管理訂閱」：僅訂閱類方案（月繳／年繳）顯示，導去 App Store 系統畫面處理取消／變更；
             終身買斷沒有訂閱可管理，不會顯示這顆按鈕</li>
@@ -1199,7 +1218,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.23 v14';
+<script>const APP_VERSION = '2026.12.23 v15';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2809,7 +2828,7 @@ renderJuMethodButtons('settings-month-ju-method', MONTH_JU_METHOD_LABEL, getDefa
 renderJuMethodButtons('settings-spirit-name-mode', SPIRIT_NAME_MODE_LABEL, SPIRIT_NAME_MODE, selectSpiritNameModeFromSettings);
 renderJuMethodButtons('settings-day-chart-kind', DAY_CHART_KIND_LABEL, getDefaultDayChartKind(), selectDayChartKindFromSettings);
 renderJuMethodButtons('settings-day-dun-switch', DAY_DUN_SWITCH_LABEL, DAY_DUN_SWITCH, selectDayDunSwitchFromSettings);
-[['settings-plate-layout-note', SETTINGS_OPTION_NOTES.plateLayout[PLATE_LAYOUT] + '\n只影響陽盤時家'],
+[['settings-plate-layout-note', SETTINGS_OPTION_NOTES.plateLayout[PLATE_LAYOUT] + '\n影響陽盤時家、奇門曆、出行訣'],
 ['settings-day-chart-kind-note', SETTINGS_OPTION_NOTES.dayChartKind[getDefaultDayChartKind()] + '\n點盤頭可臨時切換'],
 ['settings-day-dun-switch-note', SETTINGS_OPTION_NOTES.dayDunSwitch[DAY_DUN_SWITCH]],
 ['settings-month-ju-method-note', SETTINGS_OPTION_NOTES.monthJuMethod[getDefaultMonthJuMethod()] + '\n點盤頭可臨時切換'],
@@ -2817,6 +2836,7 @@ renderJuMethodButtons('settings-day-dun-switch', DAY_DUN_SWITCH_LABEL, DAY_DUN_S
 const el = document.getElementById(id);
 if (el) el.textContent = text || '';
 });
+document.getElementById('settings-jh-gate-fold').style.display = (getDefaultDayChartKind() === 'jinhan' || DAY_CHART_KIND === 'jinhan') ? '' : 'none';
 const gateWrap = document.getElementById('settings-jh-gate-colors');
 if (gateWrap) {
 gateWrap.innerHTML = '';
