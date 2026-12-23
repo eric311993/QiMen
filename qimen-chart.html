@@ -125,10 +125,10 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="settings-fold-body">
           <select class="settings-select" id="settings-timezone-select" onchange="selectTimeZoneFromSettings(this.value)"></select>
           <div class="settings-status-note">交節時間會換算成你選的時區<br>日期、時辰照當地時鐘</div>
-          <label class="settings-check"><input type="checkbox" id="settings-solar-on" onchange="toggleTimeSolarFromSettings(this.checked)"><span>陽盤時家用真太陽時</span></label>
+          <label class="settings-check"><input type="checkbox" id="settings-solar-on" onchange="toggleTimeSolarFromSettings(this.checked)"><span>陽盤使用真太陽時</span></label>
           <div id="settings-solar-detail" style="display:none;">
             <select class="settings-select" id="settings-solar-place" aria-label="真太陽時所在地" onchange="selectTimeSolarPlaceFromSettings(this.value)"></select>
-            <div class="settings-status-note">依所在地經度與季節換算時辰<br>找不到所在地，選最近的即可<br>也影響奇門曆時盤、出行訣<br>盤頭「農曆」列的藍字是換算後的時間</div>
+            <div class="settings-status-note">依所在地經度與季節換算時辰<br>找不到所在地，選最近的即可<br>用於時家、日盤、速斷（陽盤）<br>也影響奇門曆、出行訣<br>盤頭「農曆」列的藍字是換算後的時間</div>
           </div>
         </div>
       </div>
@@ -212,6 +212,18 @@ gtag('config', 'G-VKV3FP5CRB');
           <div class="settings-status-note" id="settings-month-ju-method-note"></div>
         </div>
       </div>
+      <div class="settings-group-title">速斷</div>
+      <div class="settings-section settings-fold">
+        <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
+          <span class="settings-fold-title">用盤</span>
+          <span class="settings-fold-value"></span>
+          <span class="settings-fold-arrow"></span>
+        </button>
+        <div class="settings-fold-body">
+          <div class="settings-seg" id="settings-quick-plate"></div>
+          <div class="settings-status-note" id="settings-quick-plate-note"></div>
+        </div>
+      </div>
       <div class="settings-group-title">命盤</div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
@@ -262,7 +274,7 @@ gtag('config', 'G-VKV3FP5CRB');
             <span class="help-indent">「月家」：以月柱起盤；定局（四年一元／五年一元）在設定頁選擇，點盤頭「排盤」欄可臨時切換</span>
             <span class="help-indent">「年家」：以年柱起盤</span>
           </li>
-          <li>「速斷」：九宮奇門報數取宮，固定用陽盤時家置閏。進入後盤面先蓋住，1–9 隨機放在九格（含中宮），原「重置」鍵在速斷中變成「亂序」，可手動重新打亂數字位置。取數有兩種模式：「隨機抽數」（預設）按「起盤」後跑馬燈抽出數字；「點格報數」點選一格（再點一次取消）後按「起盤」，在抽數模式下直接點格也會切到點格報數。報 5 取坤二。以輸入欄的時間開盤（同其他盤，按「現時」帶入當下時間；離開速斷請點「速斷」或「陽盤」），盤頭與盤面一起翻開，取到的宮以橘框標示；盤頭「吉分」與下方結果列顯示分數，結果列的吉凶符號可點看意義。翻盤後再按「起盤」即蓋盤、亂序並重新取數（隨機抽數模式會直接再抽一次）。字色金為吉、紅為凶、黑為不吉不凶（與出行訣一致；書上為紅吉綠凶）；任一凶符號（白虎、天蓬、天芮、死門、庚、空亡）即判凶，否則加分：值符、太陰、六合、九天、天輔、天心、天任各 20，休生開門 40，乙丙丁戊每字 10。只看取到的宮，不看四害與宮位</li>
+          <li>「速斷」：九宮奇門報數取宮，預設用陽盤時家置閏，設定頁「速斷」可改用陰盤（盤頭顯示「速斷·陰」，計分方式相同）。進入後盤面先蓋住，1–9 隨機放在九格（含中宮），原「重置」鍵在速斷中變成「亂序」，可手動重新打亂數字位置。取數有兩種模式：「隨機抽數」（預設）按「起盤」後跑馬燈抽出數字；「點格報數」點選一格（再點一次取消）後按「起盤」，在抽數模式下直接點格也會切到點格報數。報 5 取坤二。以輸入欄的時間開盤（同其他盤，按「現時」帶入當下時間；離開速斷請點「速斷」或「陽盤」），盤頭與盤面一起翻開，取到的宮以橘框標示；盤頭「吉分」與下方結果列顯示分數，結果列的吉凶符號可點看意義。翻盤後再按「起盤」即蓋盤、亂序並重新取數（隨機抽數模式會直接再抽一次）。字色金為吉、紅為凶、黑為不吉不凶（與出行訣一致；書上為紅吉綠凶）；任一凶符號（白虎、天蓬、天芮、死門、庚、空亡）即判凶，否則加分：值符、太陰、六合、九天、天輔、天心、天任各 20，休生開門 40，乙丙丁戊每字 10。只看取到的宮，不看四害與宮位</li>
           <li>「命盤」：九宮奇門論命（十二宮＋大限）；只看本命局，用陽盤或陰盤排即可
             <span class="help-indent">「時區・＿＿」：選出生地的時區，會記住上次的選擇，不影響設定頁的時區；當年若有夏令時間會自動計入交節換算</span>
             <span class="help-indent">「真太陽時」：點開選出生地（列出所選時區裡的地方），依當地經度換算；選「不用真太陽時」取消。找不到出生地就選最近的；各派看法不同，預設不用，國外出生或出生時有夏令時間的人可以兩種都排來對照；換算後的時間顯示在盤頭「農曆」列（藍字）</span></li>
@@ -272,7 +284,7 @@ gtag('config', 'G-VKV3FP5CRB');
             <span class="help-indent">「星飛門轉」：只有九星飛九宮，其餘同轉盤；中宮寄坤二，飛入中宮的星併入坤二參看</span>
             <span class="help-indent">「星門皆飛」：九星、天盤干、八門飛，門不入中宮；八神用轉的</span>
             <span class="help-indent">三種飛法不標星反；飛盤、星門皆飛也不標門反、不顯示九宮格外圍的天干。選用神看十二長生時，中宮內容會暫時隱藏</span></li>
-          <li>時家真太陽時：在設定頁「時區」裡勾選並選所在地，預設不用；依經度與季節把鐘錶時間換算成當地太陽時間，再定日柱、時柱與局數。輸入的時間照鐘錶，換算後的時間顯示在盤頭「農曆」列（藍字）；影響陽盤時家、奇門曆時盤與出行訣，奇門曆列出的時段仍是鐘錶時間。可選的地方依所選時區而定；命盤另有自己的真太陽時</li>
+          <li>陽盤真太陽時：在設定頁「時區」裡勾選並選所在地，預設不用；依經度與季節把鐘錶時間換算成當地太陽時間，再定日柱、時柱與局數。輸入的時間照鐘錶，換算後的時間顯示在盤頭「農曆」列（藍字）；用於陽盤時家、日盤、速斷（陽盤）、奇門曆的日盤與時盤、出行訣，奇門曆列出的時段仍是鐘錶時間；月家、年家看真實交節時刻，陰盤照鐘錶時間，都不換算。可選的地方依所選時區而定；命盤另有自己的真太陽時</li>
           <li>神煞設定：設定頁可選白虎玄武（預設）、勾陳朱雀或隨陰陽遁（陽遁勾陳朱雀、陰遁白虎玄武）；只改名稱，位置與出行訣判斷不變</li>
         </ul>
         <div class="help-section-title">用神／十二長生</div>
@@ -364,7 +376,7 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="help-section-title">設定</div>
         <ul class="help-list">
           <li>標題列左上角齒輪圖示：開啟設定面板；各項平時收起，右側顯示目前的選擇，點一下展開或收起</li>
-          <li>分成一般、陽盤時家、日盤、月家、命盤五組；「金函吉門顏色」在日盤種類選金函日家時才出現</li>
+          <li>分成一般、陽盤時家、日盤、月家、速斷、命盤六組；「金函吉門顏色」在日盤種類選金函日家時才出現</li>
           <li class="help-iap">「訂閱狀態」：顯示目前方案（未訂閱／月繳／年繳／終身）</li>
           <li class="help-iap">「管理訂閱」：僅訂閱類方案（月繳／年繳）顯示，導去 App Store 系統畫面處理取消／變更；
             終身買斷沒有訂閱可管理，不會顯示這顆按鈕</li>
@@ -1218,7 +1230,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.23 v15';
+<script>const APP_VERSION = '2026.12.23 v16';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -1368,7 +1380,7 @@ const seg = almanacSegmentRegistry[segIdx];
 if (!seg) return;
 const repUTC = seg.plateType === 'time'
 ? (seg.rep || new Date(seg.start.getTime() + 30 * 60 * 1000))
-: seg.start;
+: new Date(seg.start.getTime() + (seg.chartStart ? 120000 : 0));
 const localDT = new Date(Date.UTC(
 repUTC.getUTCFullYear(), repUTC.getUTCMonth(), repUTC.getUTCDate(),
 repUTC.getUTCHours(), repUTC.getUTCMinutes()));
@@ -2077,9 +2089,9 @@ if (!places.length) return null;
 const hit = places.find(c => c[0] === TIME_SOLAR_PLACE);
 return hit ? { name: hit[0], lon: hit[1] } : getActivePlace(timeZone);
 }
-function usesTimeChartClock() {
-if (_forcedBasisPlate) return _forcedBasisPlate === 'yangTime';
-return currentMode === 'chart' && !MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time';
+function usesYangSolarClock() {
+if (_forcedBasisPlate) return _forcedBasisPlate === 'yangSolar';
+return currentMode === 'chart' && !MING_PAN_MODE && PLATE_MODE === 'yang' && (PLATE_SUBMODE === 'time' || PLATE_SUBMODE === 'day' || (PLATE_SUBMODE === 'quick' && !isQuickYinPlate()));
 }
 function renderSettingsSolarPlace() {
 const sel = document.getElementById('settings-solar-place');
@@ -2112,10 +2124,10 @@ const resultsBox = document.getElementById('almanac-results');
 if (resultsBox) resultsBox.innerHTML = '';
 return;
 }
-if (!usesTimeChartClock()) return;
+if (!usesYangSolarClock()) return;
 CHART_TIME_ZONE_OVERRIDE = null;
 CHART_TIME_BASIS_OVERRIDE = null;
-if (document.getElementById('hb-qiju').textContent !== '—') castChart();
+if (document.getElementById('hb-qiju').textContent !== '—') recastKeepingQuickPick();
 }
 const MING_PAN_PLACE_KEY = 'qimenBirthPlace';
 let MING_PAN_PLACE = (function() {
@@ -2209,12 +2221,12 @@ return hit ? { name: hit[0], lon: hit[1] } : { name: null, lon: getStandardOffse
 }
 function getActiveClock() {
 const tz = getActiveTimeZone();
-if (CHART_TIME_BASIS_OVERRIDE && !_forcedBasisPlate && (!CHART_TIME_BASIS_OVERRIDE.timeOnly || usesTimeChartClock())) return { tz, basis: CHART_TIME_BASIS_OVERRIDE.basis, lon: CHART_TIME_BASIS_OVERRIDE.lon };
+if (CHART_TIME_BASIS_OVERRIDE && !_forcedBasisPlate && (!CHART_TIME_BASIS_OVERRIDE.solarPlateOnly || usesYangSolarClock())) return { tz, basis: CHART_TIME_BASIS_OVERRIDE.basis, lon: CHART_TIME_BASIS_OVERRIDE.lon };
 if (usesBirthPlace()) {
 const birth = getBirthPlace();
 return { tz, basis: birth.name ? 'solar' : 'clock', lon: birth.lon };
 }
-const solarPlace = usesTimeChartClock() ? getTimeSolarPlace(tz) : null;
+const solarPlace = usesYangSolarClock() ? getTimeSolarPlace(tz) : null;
 if (solarPlace) return { tz, basis: 'solar', lon: solarPlace.lon };
 const plate = PLATE_MODE === 'yang' || _forcedBasisPlate ? 'yang' : 'yin';
 const basis = TIME_BASIS[plate];
@@ -2226,7 +2238,7 @@ return { tz: r.timeZone || LEGACY_TIME_ZONE, basis: solar ? 'solar' : (r.timeBas
 }
 function withYangClock(fn, plateType) {
 const prev = _forcedBasisPlate;
-_forcedBasisPlate = plateType === 'time' ? 'yangTime' : 'yang';
+_forcedBasisPlate = (plateType === 'time' || plateType === 'day') ? 'yangSolar' : 'yang';
 try { return fn(); } finally { _forcedBasisPlate = prev; }
 }
 function equationOfTimeMinutes(ms) {
@@ -2303,7 +2315,7 @@ CHART_TIME_BASIS_OVERRIDE = null;
 if (typeof currentMode !== 'undefined' && currentMode === 'chart') {
 if (INPUT_IS_NOW) setNow();
 const yEl = document.getElementById('year');
-if (yEl && yEl.value) castChart();
+if (yEl && yEl.value) recastKeepingQuickPick();
 } else if (typeof currentMode !== 'undefined' && currentMode === 'almanac' && typeof setAlmanacNow === 'function') {
 almanacLastResults = null;
 const resultsBox = document.getElementById('almanac-results');
@@ -2491,7 +2503,7 @@ function lookupChart(params) {
 return withYangClock(() => lookupChartInClock(params, getActiveClock()), params.plateType);
 }
 function lookupChartInClock(params, clock) {
-const range = params.plateType === 'time' ? { startDT: params.startDT, endDT: params.endDT }
+const range = (params.plateType === 'time' || params.plateType === 'day') ? { startDT: params.startDT, endDT: params.endDT }
 : { startDT: civilToChartDate(params.startDT, clock), endDT: civilToChartDate(params.endDT, clock) };
 const results = lookupChartByPlate(Object.assign({}, params, range));
 if (clock.basis === 'clock') return results;
@@ -2743,6 +2755,7 @@ try { localStorage.setItem(YANG_TIME_JU_METHOD_KEY, method); } catch (e) {}
 }
 const SETTINGS_OPTION_NOTES = {
 plateLayout: { rotating: '中宮寄坤二', flying: '中宮自成一宮，多中門、太常\n陰遁時星、門、神逆飛', starFlying: '中宮寄坤二\n飛入中宮的星併入坤二參看', starGateFlying: '門不入中宮，中宮的神固定為太常' },
+quickPlate: { yang: '固定用時家置閏', yin: '排法同陰盤，照鐘錶時間' },
 dayDunSwitch: { exact: '冬至、夏至在交節時刻換遁', wholeDay: '冬至、夏至當天子時起換遁' },
 dayChartKind: { dailyJu: '每天一局，排法同時家', jinhan: '太乙九星一日一宮、八門三日一宮' },
 monthJuMethod: { branchGroup: '依年支換局，四年一元', fiveYearBlock: '依月柱甲子換局，五年一元' },
@@ -2775,6 +2788,35 @@ if (plate === DEFAULT_PLATE || !DEFAULT_PLATE_LABEL[plate]) return;
 DEFAULT_PLATE = plate;
 try { localStorage.setItem(DEFAULT_PLATE_KEY, plate); } catch (e) {}
 renderSettingsJuMethod();
+}
+const QUICK_PLATE_KEY = 'qimenQuickPlate';
+const QUICK_PLATE_LABEL = { yang: '陽盤', yin: '陰盤' };
+let QUICK_PLATE = (function() {
+try {
+const saved = localStorage.getItem(QUICK_PLATE_KEY);
+return QUICK_PLATE_LABEL[saved] ? saved : 'yang';
+} catch (e) { return 'yang'; }
+})();
+let QUICK_PLATE_OVERRIDE = null;
+function getActiveQuickPlate() { return QUICK_PLATE_OVERRIDE || QUICK_PLATE; }
+function isQuickYinPlate() { return isQuickMode() && getActiveQuickPlate() === 'yin'; }
+function selectQuickPlateFromSettings(plate) {
+if (!QUICK_PLATE_LABEL[plate]) return;
+const previous = getActiveQuickPlate();
+QUICK_PLATE = plate;
+QUICK_PLATE_OVERRIDE = null;
+try { localStorage.setItem(QUICK_PLATE_KEY, plate); } catch (e) {}
+renderSettingsJuMethod();
+if (isQuickMode() && previous !== plate) recastKeepingQuickPick();
+}
+function recastKeepingQuickPick() {
+const pick = isQuickMode() ? QUICK_PICK : null;
+if (isQuickMode() && !pick) return;
+castChart();
+if (pick) {
+QUICK_PICK = pick;
+syncQuickBoard();
+}
 }
 function openDefaultPlate() {
 if (DEFAULT_PLATE === 'yang') applyPlateMode('yang');
@@ -2823,6 +2865,7 @@ function renderSettingsJuMethod() {
 renderJuMethodButtons('settings-default-plate', DEFAULT_PLATE_LABEL, DEFAULT_PLATE, selectDefaultPlateFromSettings);
 renderJuMethodButtons('settings-ju-method', YANG_TIME_JU_METHOD_LABEL, getDefaultYangTimeJuMethod(), selectJuMethodFromSettings);
 renderPlateLayoutTable();
+renderJuMethodButtons('settings-quick-plate', QUICK_PLATE_LABEL, QUICK_PLATE, selectQuickPlateFromSettings);
 renderJuMethodButtons('settings-mingpan-ju-method', MING_PAN_JU_METHOD_LABEL, MING_PAN_JU_METHOD, selectMingPanJuMethodFromSettings);
 renderJuMethodButtons('settings-month-ju-method', MONTH_JU_METHOD_LABEL, getDefaultMonthJuMethod(), selectMonthJuMethodFromSettings);
 renderJuMethodButtons('settings-spirit-name-mode', SPIRIT_NAME_MODE_LABEL, SPIRIT_NAME_MODE, selectSpiritNameModeFromSettings);
@@ -2831,6 +2874,7 @@ renderJuMethodButtons('settings-day-dun-switch', DAY_DUN_SWITCH_LABEL, DAY_DUN_S
 [['settings-plate-layout-note', SETTINGS_OPTION_NOTES.plateLayout[PLATE_LAYOUT] + '\n影響陽盤時家、奇門曆、出行訣'],
 ['settings-day-chart-kind-note', SETTINGS_OPTION_NOTES.dayChartKind[getDefaultDayChartKind()] + '\n點盤頭可臨時切換'],
 ['settings-day-dun-switch-note', SETTINGS_OPTION_NOTES.dayDunSwitch[DAY_DUN_SWITCH]],
+['settings-quick-plate-note', SETTINGS_OPTION_NOTES.quickPlate[QUICK_PLATE] + '\n吉凶符號與計分相同'],
 ['settings-month-ju-method-note', SETTINGS_OPTION_NOTES.monthJuMethod[getDefaultMonthJuMethod()] + '\n點盤頭可臨時切換'],
 ['settings-spirit-name-mode-note', SETTINGS_OPTION_NOTES.spiritNameMode[SPIRIT_NAME_MODE]]].forEach(([id, text]) => {
 const el = document.getElementById(id);
@@ -3022,6 +3066,7 @@ const headerHasChart = document.getElementById('hb-qiju').textContent !== '—';
 if (sub === 'quick' && !wasQuick) { _quickPrevHadChart = headerHasChart; _quickCastDone = false; }
 const exitHasChart = wasQuick && sub !== 'quick' && (_quickPrevHadChart || _quickCastDone);
 PLATE_SUBMODE = sub;
+QUICK_PLATE_OVERRIDE = null;
 ['time','day','month','year'].forEach(s => {
 document.getElementById('plate-yang-' + s).classList.toggle('active', sub === s);
 });
@@ -5686,6 +5731,7 @@ return gate;
 }
 function resetChart() {
 PLATE_LAYOUT_OVERRIDE = null;
+QUICK_PLATE_OVERRIDE = null;
 document.getElementById('lt').style.color = '';
 if (PLATE_SUBMODE === 'quick') applyYangSubMode(_prevNonQuickSubmode, { noRecast: true });
 CHART_TIME_ZONE_OVERRIDE = null;
@@ -5796,6 +5842,7 @@ row.style.display = (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE ==
 }
 function setNow() {
 PLATE_LAYOUT_OVERRIDE = null;
+if (!QUICK_PICK) QUICK_PLATE_OVERRIDE = null;
 CHART_TIME_ZONE_OVERRIDE = null;
 CHART_TIME_BASIS_OVERRIDE = null;
 if (MING_PAN_MODE) renderBirthPlace();
@@ -6460,7 +6507,7 @@ if (mode === SPIRIT_NAME_MODE || !SPIRIT_NAME_MODE_LABEL[mode]) return;
 SPIRIT_NAME_MODE = mode;
 try { localStorage.setItem(SPIRIT_NAME_MODE_KEY, mode); } catch (e) {}
 renderSettingsJuMethod();
-if (document.getElementById('hb-qiju').textContent !== '—') castChart();
+if (document.getElementById('hb-qiju').textContent !== '—') recastKeepingQuickPick();
 }
 function getSpiritMap(timeStemHouse, solsticeType) {
 const order = solsticeType === '陽' ? HOUSE_CW : HOUSE_CCW;
@@ -7065,6 +7112,7 @@ syncQuickBoard();
 }
 function quickReset() {
 if (!isQuickMode()) return;
+QUICK_PLATE_OVERRIDE = null;
 QUICK_PICK = null;
 QUICK_LAYOUT = null;
 quickClearHeader();
@@ -7257,7 +7305,7 @@ const effGZ = (PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day') ? dGZ
 : (PLATE_MODE === 'yang' && PLATE_SUBMODE === 'year') ? yGZ
 : hGZ;
 let solsticeType, chartNum, yangInfo = null;
-if (PLATE_MODE === 'yang' && !isMingPanYinPlate()) {
+if (PLATE_MODE === 'yang' && !isMingPanYinPlate() && !isQuickYinPlate()) {
 if (PLATE_SUBMODE === 'year') {
 yangInfo = getYearSanYuanJu(y, m, d, yGZ); 
 } else if (PLATE_SUBMODE === 'month') {
@@ -7346,7 +7394,7 @@ const markerParts = [fuyinFanyinLabels.join('')];
 if (isWuBuYu) markerParts.push('五不遇時');
 if (fuyinEl) {
 const isTimeChart = PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time';
-const yangSubLabel = isTimeChart ? YANG_TIME_JU_METHOD_LABEL[YANG_TIME_JU_METHOD] : ({ day: '日盤', month: MONTH_JU_SHORT_LABEL[MONTH_JU_METHOD], year: '年家', quick: '速斷' }[PLATE_SUBMODE] || '時家');
+const yangSubLabel = isTimeChart ? YANG_TIME_JU_METHOD_LABEL[YANG_TIME_JU_METHOD] : ({ day: '日盤', month: MONTH_JU_SHORT_LABEL[MONTH_JU_METHOD], year: '年家', quick: isQuickYinPlate() ? '速斷·陰' : '速斷' }[PLATE_SUBMODE] || '時家');
 const mingPanLabel = '命盤·' + (MING_PAN_GENDER === 'male' ? '男' : '女');
 fuyinEl.textContent = MING_PAN_MODE ? mingPanLabel : (PLATE_MODE === 'yang' ? yangSubLabel : '陰盤');
 updatePlateSwitchCell();
@@ -7535,7 +7583,7 @@ el.className = 'rec-msg' + (type ? ' ' + type : '');
 }
 function getActiveSolarPlaceName() {
 const clock = getActiveClock();
-if (clock.basis !== 'solar' || !usesTimeChartClock()) return null;
+if (clock.basis !== 'solar' || !usesYangSolarClock()) return null;
 const hit = listPlacesForTimeZone(clock.tz).find(c => c[1] === clock.lon && (!TIME_SOLAR_PLACE || CHART_TIME_BASIS_OVERRIDE || c[0] === getTimeSolarPlace(clock.tz).name));
 return hit ? hit[0] : null;
 }
@@ -7557,7 +7605,7 @@ const juSuffix = (r.plateSubMode === 'time' && r.yangTimeJuMethod && r.yangTimeJ
 : '';
 if (r.plateSubMode === 'day' && r.dayChartKind === 'jinhan') return '陽盤·日家·金函';
 if (r.plateSubMode === 'day' && r.dayDunSwitch === 'wholeDay') return '陽盤·日·交節當日';
-if (r.plateSubMode === 'quick' && r.quickPick) return '陽盤·速斷·' + (r.quickPick.by === 'draw' ? '抽' : '報') + r.quickPick.num;
+if (r.plateSubMode === 'quick' && r.quickPick) return QUICK_PLATE_LABEL[r.quickPlate === 'yin' ? 'yin' : 'yang'] + '·速斷·' + (r.quickPick.by === 'draw' ? '抽' : '報') + r.quickPick.num;
 return (subLabel[r.plateSubMode] || '陽盤') + juSuffix + (r.plateSubMode === 'time' && r.plateLayout !== 'rotating' && PLATE_LAYOUT_LABEL[r.plateLayout] ? '·' + PLATE_LAYOUT_LABEL[r.plateLayout] : '');
 }
 function restorePlateModeForRecord(r) {
@@ -7583,6 +7631,7 @@ const mode = r.plateMode || 'yin';
 applyPlateMode(mode);
 if (mode === 'yang') {
 applyYangSubMode(r.plateSubMode || 'time', { noRecast: true });
+if (r.plateSubMode === 'quick') QUICK_PLATE_OVERRIDE = r.quickPlate === 'yin' ? 'yin' : 'yang';
 }
 }
 function saveRecord() {
@@ -7616,6 +7665,7 @@ plateLayout: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time
 monthJuMethod: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'month') ? MONTH_JU_METHOD : null,
 dayChartKind: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day') ? DAY_CHART_KIND : null,
 dayDunSwitch: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && DAY_CHART_KIND !== 'jinhan') ? DAY_DUN_SWITCH : null,
+quickPlate: isQuickMode() ? getActiveQuickPlate() : null,
 quickPick: (isQuickMode() && QUICK_PICK) ? { num: QUICK_PICK.num, by: QUICK_PICK.by } : null,
 timeZone: getActiveTimeZone(),
 timeBasis: getActiveClock().basis,
@@ -7689,6 +7739,8 @@ plateLayout: PLATE_LAYOUT_LABEL[item.plateLayout] ? item.plateLayout : null,
 monthJuMethod: item.monthJuMethod || null,
 dayChartKind: item.dayChartKind || null,
 dayDunSwitch: item.dayDunSwitch || null,
+quickPlate: QUICK_PLATE_LABEL[item.quickPlate] ? item.quickPlate : null,
+quickPick: (item.quickPick && Number.isInteger(item.quickPick.num) && item.quickPick.num >= 1 && item.quickPick.num <= 9) ? { num: item.quickPick.num, by: item.quickPick.by === 'draw' ? 'draw' : 'report' } : null,
 timeZone: item.timeZone || null,
 timeBasis: TIME_BASIS_LABEL[item.timeBasis] ? item.timeBasis : null,
 longitude: (typeof item.longitude === 'number' && Math.abs(item.longitude) <= 180) ? item.longitude : null,
@@ -7820,7 +7872,7 @@ document.getElementById('minute').value = m[5];
 restorePlateModeForRecord(r); 
 const recordClock = clockForRecord(r);
 CHART_TIME_ZONE_OVERRIDE = recordClock.tz;
-CHART_TIME_BASIS_OVERRIDE = { basis: recordClock.basis, lon: recordClock.lon, timeOnly: !r.mingPanMode && r.plateMode === 'yang' && (r.plateSubMode || 'time') === 'time' };
+CHART_TIME_BASIS_OVERRIDE = { basis: recordClock.basis, lon: recordClock.lon, solarPlateOnly: !r.mingPanMode && r.plateMode === 'yang' && ['time', 'day', 'quick'].includes(r.plateSubMode || 'time') };
 if (r.mingPanMode) {
 if (r.timeZone && r.timeZone !== LEGACY_TIME_ZONE && isValidTimeZone(r.timeZone) && (recordClock.basis === 'clock' || r.birthPlace)) {
 CHART_TIME_ZONE_OVERRIDE = null;
