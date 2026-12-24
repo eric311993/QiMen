@@ -104,7 +104,7 @@ gtag('config', 'G-VKV3FP5CRB');
         <button type="button" class="settings-btn is-secondary" onclick="handleSettingsRestore()">恢復購買</button>
         <div class="settings-status-note" id="settings-restore-note"></div>
       </div>
-      <div class="settings-group-title">通用</div>
+      <div class="settings-group-title">通用設置</div>
       <div class="settings-section settings-fold">
         <button type="button" class="settings-fold-head" aria-expanded="false" onclick="toggleSettingsFold(this)">
           <span class="settings-fold-title">預設盤式</span>
@@ -242,7 +242,7 @@ gtag('config', 'G-VKV3FP5CRB');
           <button type="button" class="settings-btn is-secondary settings-school-reset" id="settings-school-reset" onclick="showSchoolResetConfirm(true)">恢復奇門通預設</button>
           <div class="settings-school-confirm" id="settings-school-confirm" style="display:none;">
             <div class="settings-status-note">以上各項改回奇門通的排法
-通用設定與紀錄不變</div>
+通用設置與紀錄不變</div>
             <div class="settings-school-actions">
               <button type="button" class="settings-btn is-secondary" onclick="showSchoolResetConfirm(false)">取消</button>
               <button type="button" class="settings-btn" onclick="resetSchoolSettings()">恢復</button>
@@ -391,7 +391,7 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="help-section-title">設定</div>
         <ul class="help-list">
           <li>標題列左上角齒輪圖示：開啟設定面板；各項平時收起，右側顯示目前的選擇，點一下展開或收起</li>
-          <li>「通用」是每個人都會用到的設定；「排盤細節」是各派不同的排盤方法，不確定就不用改，收起時右側顯示目前的時家定局與起法，最下方可「恢復奇門通預設」；日盤種類選奇門通日盤時有「日盤換遁」，選金函日家時改為「金函吉門顏色」</li>
+          <li>「通用設置」是每個人都會用到的設定；「排盤細節」是各派不同的排盤方法，不確定就不用改，收起時右側顯示目前的時家定局與起法，最下方可「恢復奇門通預設」；日盤種類選奇門通日盤時有「日盤換遁」，選金函日家時改為「金函吉門顏色」</li>
           <li class="help-iap">「訂閱狀態」：顯示目前方案（未訂閱／月繳／年繳／終身）</li>
           <li class="help-iap">「管理訂閱」：僅訂閱類方案（月繳／年繳）顯示，導去 App Store 系統畫面處理取消／變更；
             終身買斷沒有訂閱可管理，不會顯示這顆按鈕</li>
@@ -1257,7 +1257,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.23 v22';
+<script>const APP_VERSION = '2026.12.23 v23';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
