@@ -283,7 +283,7 @@ gtag('config', 'G-VKV3FP5CRB');
         <ul class="help-list">
           <li>「陰盤」：以月球運行(陰曆)為依據；在陽盤時，再點一次「陽盤」即切回陰盤</li>
           <li>「陽盤」：以太陽運行(節氣)與六十甲子為依據
-            <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山／十時一局）在設定頁選擇，會一直記住；點盤頭「排盤」欄可臨時切換，下次打開回到設定頁的選擇，奇門曆不受影響；目前用的定局顯示在按鈕上（例：時家・置閏）</span>
+            <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山／換局／十時一局）在設定頁選擇，會一直記住；點盤頭「排盤」欄可臨時切換，下次打開回到設定頁的選擇，奇門曆不受影響；目前用的定局顯示在按鈕上（例：時家・置閏）</span>
             <span class="help-indent">「日盤」：以日柱起盤；設定頁「日盤種類」可改為金函日家（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）；點盤頭「排盤」欄可臨時切換兩種日家，下次打開回到設定頁的選擇</span>
             <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日盤換遁」選擇；交節當天的盤，標記欄顯示交節時刻</span>
             <span class="help-indent">「月家」：以月柱起盤；定局（四年一元／五年一元）在設定頁選擇，點盤頭「排盤」欄可臨時切換</span>
@@ -1258,7 +1258,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.24 v5';
+<script>const APP_VERSION = '2026.12.24 v6';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2675,7 +2675,7 @@ closeTravelMode();
 let PLATE_MODE = 'yin'; 
 let PLATE_SUBMODE = 'time'; 
 const YANG_TIME_JU_METHOD_KEY = 'qimenYangTimeJuMethod';
-const YANG_TIME_JU_METHOD_LABEL = { intercalate: '置閏', split: '拆補', termStart: '茅山', tenHour: '十時一局' };
+const YANG_TIME_JU_METHOD_LABEL = { intercalate: '置閏', split: '拆補', termStart: '茅山', nearestHead: '換局', tenHour: '十時一局' };
 let YANG_TIME_JU_METHOD = (function() {
 try {
 const saved = localStorage.getItem(YANG_TIME_JU_METHOD_KEY);
@@ -2728,6 +2728,34 @@ return {
 solsticeType: row.dun === '陽遁' ? '陽' : '陰',
 chartNum: row[yuanKey],
 jieqi: start.name,
+zhiRun: false,
+isZhiRunRepeat: false,
+row: null
+};
+}
+function getYangNearestHeadChartNumber(y, m, d, h, min) {
+if (y < 1899) return null;
+const zs = applyZiShiAdjustment(y, m, d, h);
+const dGZ = getGanZhiAt(new Date(Date.UTC(y, m - 1, d, h, min || 0))).dGZ;
+const dayInHead = HEAVEN_STEM_LIST.indexOf(dGZ[0]) % 5;
+const headBranch = EARTH_BRANCH_LIST[((EARTH_BRANCH_LIST.indexOf(dGZ[1]) - dayInHead) % 12 + 12) % 12];
+const yuanKey = '子午卯酉'.includes(headBranch) ? 'shang' : ('寅申巳亥'.includes(headBranch) ? 'zhong' : 'xia');
+const cutoff = Date.UTC(zs.y, zs.m - 1, zs.d - dayInHead + 3);
+let jieqi = null, jieqiTime = -Infinity;
+for (let yr = zs.y - 1; yr <= zs.y + 1; yr++) {
+const table = _loadIntercalationJieqiTable(yr);
+for (const simpName in table) {
+const tradName = YANG_SIMP_TO_TRAD[simpName];
+const time = table[simpName].getTime();
+if (tradName && time < cutoff && time > jieqiTime) { jieqi = tradName; jieqiTime = time; }
+}
+}
+const row = YANG_JU_TABLE[jieqi];
+if (!row) return null;
+return {
+solsticeType: row.dun === '陽遁' ? '陽' : '陰',
+chartNum: row[yuanKey],
+jieqi,
 zhiRun: false,
 isZhiRunRepeat: false,
 row: null
@@ -2786,6 +2814,7 @@ function getYangTimeChartInfo(y, m, d, h, min, method) {
 const useMethod = method || getActiveJuMethod();
 if (useMethod === 'split') return getYangSplitChartNumber(y, m, d, h, min);
 if (useMethod === 'termStart') return getYangTermStartChartNumber(y, m, d, h, min);
+if (useMethod === 'nearestHead') return getYangNearestHeadChartNumber(y, m, d, h, min);
 if (useMethod === 'tenHour') return getYangTenHourChartNumber(y, m, d, h, min);
 const zs = applyZiShiAdjustment(y, m, d, h);
 return getYangChartNumber(zs.y, zs.m, zs.d);
