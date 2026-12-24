@@ -69,7 +69,7 @@ gtag('config', 'G-VKV3FP5CRB');
 @media (any-pointer:coarse) and (min-width:740px) and (min-height:800px){.page{--pad-scale:1.15}}
 @media (any-pointer:coarse) and (min-width:810px) and (min-height:1100px){.page{--pad-scale:1.2}}
 @media (any-pointer:coarse) and (min-width:1000px) and (min-height:1000px){.page{--pad-scale:1.35}}
-@media (any-pointer:coarse) and (min-width:740px) and (min-height:800px){.page{max-width:calc(440px * var(--pad-scale))}.title-row,.input-area,hr.divider,.footer-stack,#header-box,#paipan-result > #outer-board,#jinhan-board,#almanac-results,.records-panel{zoom:var(--pad-scale)}}
+@media (any-pointer:coarse) and (min-width:740px) and (min-height:800px){html{-webkit-text-size-adjust:none;text-size-adjust:none}.page{max-width:calc(440px * var(--pad-scale))}.title-row,.input-area,hr.divider,.footer-stack,#header-box,#paipan-result > #outer-board,#jinhan-board,#almanac-results,.records-panel{zoom:var(--pad-scale)}}
 </style>
 </head>
 <body>
@@ -1258,7 +1258,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.24 v4';
+<script>const APP_VERSION = '2026.12.24 v5';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
