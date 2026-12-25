@@ -36,7 +36,15 @@ document.write('<script src="' + (window.__isNative ? 'lib/lunar.js' : 'https://
 <script>window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-if (!window.__isNative) {
+window.__statsOff = (function(){
+try {
+var m = /[?&]stats=(on|off)\b/.exec(location.search);
+if (m) { if (m[1] === 'off') localStorage.setItem('qimenStatsOff', '1'); else localStorage.removeItem('qimenStatsOff'); }
+return localStorage.getItem('qimenStatsOff') === '1';
+} catch (e) { return false; }
+})();
+if (!window.__isNative && !window.__statsOff && !navigator.webdriver) {
+window.__statsOn = true;
 (function(){
 var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-VKV3FP5CRB'; document.head.appendChild(g);
 var v = document.createElement('script'); v.defer = true; v.src = '/_vercel/insights/script.js'; document.head.appendChild(v);
@@ -1301,7 +1309,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.25 v5';
+<script>const APP_VERSION = '2026.12.25 v6';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -1404,6 +1412,7 @@ document.getElementById('day').value = almanacPad2(now.getDate());
 applyAlmanacPreset(almanacState.activePreset || 'today');
 }
 function runAlmanacQuery(){
+trackUsage('奇門曆_查詢');
 applyAlmanacPreset(almanacState.activePreset);
 const startDT = new Date(Date.UTC(
 almanacState.startDate.getFullYear(), almanacState.startDate.getMonth(), almanacState.startDate.getDate(), 0, 0));
@@ -4180,7 +4189,7 @@ document.getElementById('settings-restore-note').textContent = '';
 document.getElementById('settings-status-card').textContent = '查詢中…';
 collapseSettingsFolds();
 document.getElementById('settings-overlay').classList.add('open');
-document.getElementById('settings-version').textContent = '版本 ' + APP_VERSION;
+document.getElementById('settings-version').textContent = '版本 ' + APP_VERSION + (window.__statsOff ? '・不計入統計' : '');
 renderSettingsTimeZone();
 renderSettingsJuMethod();
 await refreshEntitlementState();
@@ -5907,6 +5916,7 @@ const overlay = document.getElementById('travel-overlay');
 const boardLayer = document.getElementById('travel-board-layer');
 const board = document.querySelector('#paipan-result .outer');
 if (!overlay || !boardLayer || !board || overlay.classList.contains('is-open')) return;
+trackUsage('出行訣_開啟');
 document.body.classList.add('travel-fullscreen-active'); 
 const inlineWrap = document.getElementById('travel-inline-map-wrap');
 travelInlineWrapPrevDisplay = inlineWrap ? inlineWrap.style.display : null;
@@ -7723,6 +7733,43 @@ setTimeout(tick, 45 + Math.round(260 * t * t * t));
 };
 tick();
 }
+const _usageSent = new Set();
+let _usageTouched = false;
+['pointerdown', 'keydown'].forEach(type => window.addEventListener(type, () => { _usageTouched = true; }, { capture: true, passive: true }));
+function trackUsage(name) {
+if (!window.__statsOn || !_usageTouched) return;
+const key = new Date().toDateString() + name;
+if (_usageSent.has(key)) return;
+_usageSent.add(key);
+gtag('event', name);
+}
+function trackChartUsage() {
+if (!window.__statsOn || !_usageTouched) return;
+try {
+if (MING_PAN_MODE) { trackUsage('排盤_命盤'); trackUsage('命盤定局_' + MING_PAN_JU_METHOD_LABEL[MING_PAN_JU_METHOD]); return; }
+if (PLATE_MODE !== 'yang') { trackUsage('排盤_陰盤'); return; }
+if (isQuickMode()) { trackUsage('排盤_速斷_' + (isQuickYinPlate() ? '陰盤' : '陽盤')); return; }
+const period = { time: '時家', day: '日盤', month: '月家', year: '年家' }[PLATE_SUBMODE];
+if (!period) return;
+if (getTimeSolarPlace() && usesYangSolarClock()) trackUsage('設定_真太陽時');
+const fixedKind = getFixedPlateKind();
+if (fixedKind) { trackUsage('排盤_' + YANG_TIME_JU_METHOD_LABEL[fixedKind] + '_' + period); return; }
+if (isJinhanDayChart()) { trackUsage('排盤_金函'); }
+else trackUsage('排盤_' + period);
+if (PLATE_SUBMODE === 'time') {
+const options = getActiveSchoolOptions();
+trackUsage('時家定局_' + YANG_TIME_JU_METHOD_LABEL[YANG_TIME_JU_METHOD]);
+trackUsage('時家起法_' + PLATE_LAYOUT_LABEL[getActivePlateLayout()]);
+if (options.centerHost !== SCHOOL_OPTION_DEFAULT.centerHost) trackUsage('設定_寄宮_陽艮陰坤');
+if (options.hidingStem !== SCHOOL_OPTION_DEFAULT.hidingStem) trackUsage('設定_引干_' + SCHOOL_OPTION_LABEL.hidingStem[options.hidingStem]);
+if (options.leapRule !== SCHOOL_OPTION_DEFAULT.leapRule) trackUsage('設定_置閏_大於等於9天');
+if (SPIRIT_NAME_MODE !== 'tigerTortoise') trackUsage('設定_神煞_' + SPIRIT_NAME_MODE_LABEL[SPIRIT_NAME_MODE]);
+if (PEACH_MARK) trackUsage('設定_桃花');
+}
+if (PLATE_SUBMODE === 'day' && DAY_DUN_SWITCH === 'wholeDay') trackUsage('設定_換遁_交節當日');
+if (PLATE_SUBMODE === 'month') trackUsage('月家定局_' + MONTH_JU_METHOD_LABEL[MONTH_JU_METHOD]);
+} catch (e) {}
+}
 function castChart() {
 const typedY = parseInt(document.getElementById('year').value);
 const typedM = parseInt(document.getElementById('month').value);
@@ -7732,6 +7779,7 @@ const typedMin = parseInt(document.getElementById('minute').value);
 if (!validateDateInputs(typedY, typedM, typedD, typedH, typedMin)) {
 return;
 }
+trackChartUsage();
 _activeChangshengHouse = null;
 _activeChangshengIndex = -1;
 clearChangsheng();
@@ -8055,6 +8103,7 @@ function closeHelpPanel() {
 document.getElementById('help-overlay').classList.remove('open');
 }
 function openRecordsPanel() {
+trackUsage('紀錄_開啟');
 const t = currentChartTimeStr();
 const timeEl = document.getElementById('rec-chart-time');
 if (t) {
@@ -8151,6 +8200,7 @@ if (!profile) {
 setRecMsg('第一次使用，請先在下方「預測師性別」選擇', 'err');
 return;
 }
+trackUsage('紀錄_儲存');
 const isSelf = clientChoice === '自測';
 const record = {
 id: Date.now(),
