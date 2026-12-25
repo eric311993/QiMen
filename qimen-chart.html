@@ -322,7 +322,7 @@ gtag('config', 'G-VKV3FP5CRB');
           <li>「陽盤」：以太陽運行(節氣)與六十甲子為依據
             <span class="help-indent">「時家」：以時柱起盤；定局（置閏／拆補／茅山／換局／十時一局）在設定頁選擇，會一直記住；點盤頭「排盤」欄會跳出選單，可在這個定局與立向、坐山之間臨時改用，下次打開回到設定頁的選擇，奇門曆不受影響；目前用的定局顯示在按鈕上（例：時家・置閏）</span>
             <span class="help-indent">「日盤」：以日柱起盤；設定頁「日盤種類」可改為金函（太乙九星、三日一門，附喜神、貴人、截路空亡、十二黃黑道）；點盤頭「排盤」欄會跳出選單，可臨時改用金函、立向或坐山，下次打開回到設定頁的選擇</span>
-            <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日盤換遁」選擇；交節當天的盤，標記欄顯示交節時刻</span>
+            <span class="help-indent">日盤定局：冬至、夏至依最近的甲子日起局（甲子日陽一／陰九），換遁時間點在設定頁「日盤換遁」選擇，金函也適用；陽盤在交節當天，標記欄顯示交節時刻</span>
             <span class="help-indent">「月家」：以月柱起盤；定局（四年一元／五年一元）在設定頁選擇</span>
             <span class="help-indent">「年家」：以年柱起盤</span>
           </li>
@@ -434,7 +434,7 @@ gtag('config', 'G-VKV3FP5CRB');
         <div class="help-section-title">設定</div>
         <ul class="help-list">
           <li>標題列左上角齒輪圖示：開啟設定面板；各項平時收起，右側顯示目前的選擇，點一下展開或收起</li>
-          <li>「通用設置」是每個人都會用到的設定；「細節設置」是各派不同的排盤方法，不確定就不用改，收起時右側顯示目前的時家定局與起法，最下方可「恢復奇門通預設」；日盤種類選陽盤時有「日盤換遁」，選金函時改為「金函吉門顏色」</li>
+          <li>「通用設置」是每個人都會用到的設定；「細節設置」是各派不同的排盤方法，不確定就不用改，收起時右側顯示目前的時家定局與起法，最下方可「恢復奇門通預設」；「日盤換遁」陽盤、金函共用；日盤種類選金函時，另有「金函吉門顏色」</li>
           <li class="help-iap">「訂閱狀態」：顯示目前方案（未訂閱／月繳／年繳／終身）</li>
           <li class="help-iap">「管理訂閱」：僅訂閱類方案（月繳／年繳）顯示，導去 App Store 系統畫面處理取消／變更；
             終身買斷沒有訂閱可管理，不會顯示這顆按鈕</li>
@@ -1301,7 +1301,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.25 v4';
+<script>const APP_VERSION = '2026.12.25 v5';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -3238,7 +3238,7 @@ document.getElementById('settings-leap-wrap').style.display = ['intercalate', 't
 document.getElementById('settings-peach-on').checked = PEACH_MARK;
 document.getElementById('settings-day-kind-fold').style.display = fixedLayout ? 'none' : '';
 document.getElementById('settings-month-ju-fold').style.display = fixedLayout ? 'none' : '';
-document.getElementById('settings-day-dun-fold').style.display = (fixedLayout || (getDefaultDayChartKind() === 'jinhan' && DAY_CHART_KIND === 'jinhan')) ? 'none' : '';
+document.getElementById('settings-day-dun-fold').style.display = fixedLayout ? 'none' : '';
 document.getElementById('settings-jh-gate-fold').style.display = (!fixedLayout && (getDefaultDayChartKind() === 'jinhan' || DAY_CHART_KIND === 'jinhan')) ? '' : 'none';
 const gateWrap = document.getElementById('settings-jh-gate-colors');
 if (gateWrap) {
@@ -3249,7 +3249,7 @@ cell.type = 'button';
 cell.className = 'jh-set-cell';
 const name = document.createElement('span');
 name.className = 'jh-gate gc-' + JINHAN_GATE_COLORS[gate];
-name.textContent = gate;
+name.textContent = gate[0];
 const dots = document.createElement('span');
 dots.className = 'jh-set-dots';
 JINHAN_GATE_COLOR_CHOICES.forEach(c => {
@@ -3295,7 +3295,7 @@ function selectDayDunSwitchFromSettings(mode) {
 if (mode === DAY_DUN_SWITCH) return;
 applyDayDunSwitch(mode, true);
 renderSettingsJuMethod();
-if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && !isJinhanDayChart() && document.getElementById('hb-qiju').textContent !== '—') castChart();
+if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && document.getElementById('hb-qiju').textContent !== '—') castChart();
 }
 function getDefaultYangTimeJuMethod() {
 try {
@@ -7773,7 +7773,7 @@ if (MING_PAN_MODE) {
 renderMingPan(hGZ[1]);
 }
 if (isJinhanDayChart()) {
-const jinhanDun = getSolsticeTypePrecise(y, m, d, h, min);
+const jinhanDun = DAY_DUN_SWITCH === 'wholeDay' ? (getDayJu(lunarY, lunarM, lunarD, y, m, d, h, min) || {}).solsticeType : getSolsticeTypePrecise(y, m, d, h, min);
 if (!jinhanDun) {
 const msgEl = document.getElementById('input-error-msg');
 if (msgEl) {
@@ -8102,7 +8102,7 @@ if (['day', 'month', 'year'].includes(r.plateSubMode) && FIXED_PLATE_LAYOUT[r.ya
 const juSuffix = (r.plateSubMode === 'time' && r.yangTimeJuMethod && r.yangTimeJuMethod !== 'intercalate') ? '·' + (YANG_TIME_JU_METHOD_LABEL[r.yangTimeJuMethod] || '')
 : (r.plateSubMode === 'month') ? '·' + MONTH_JU_METHOD_LABEL[r.monthJuMethod || 'fiveYearBlock']
 : '';
-if (r.plateSubMode === 'day' && r.dayChartKind === 'jinhan') return '陽盤·日家·金函';
+if (r.plateSubMode === 'day' && r.dayChartKind === 'jinhan') return '陽盤·日家·金函' + (r.dayDunSwitch === 'wholeDay' ? '·交節當日' : '');
 if (r.plateSubMode === 'day' && r.dayDunSwitch === 'wholeDay') return '陽盤·日·交節當日';
 if (r.plateSubMode === 'quick' && r.quickPick) return QUICK_PLATE_LABEL[r.quickPlate === 'yin' ? 'yin' : 'yang'] + '·速斷·' + (r.quickPick.by === 'draw' ? '抽' : '報') + r.quickPick.num;
 return (subLabel[r.plateSubMode] || '陽盤') + juSuffix + (r.plateSubMode === 'time' && !FIXED_PLATE_LAYOUT[r.yangTimeJuMethod] && r.plateLayout !== 'rotating' && PLATE_LAYOUT_LABEL[r.plateLayout] ? '·' + PLATE_LAYOUT_LABEL[r.plateLayout] : '') + (r.plateSubMode === 'time' && !FIXED_PLATE_LAYOUT[r.yangTimeJuMethod] && r.schoolOptions && r.schoolOptions.centerHost === 'bySolstice' ? '·陽艮陰坤' : '');
@@ -8168,7 +8168,7 @@ plateLayout: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time
 schoolOptions: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time') ? Object.assign({}, getActiveSchoolOptions()) : null,
 monthJuMethod: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'month') ? MONTH_JU_METHOD : null,
 dayChartKind: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day') ? DAY_CHART_KIND : null,
-dayDunSwitch: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day' && DAY_CHART_KIND !== 'jinhan') ? DAY_DUN_SWITCH : null,
+dayDunSwitch: (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'day') ? DAY_DUN_SWITCH : null,
 quickPlate: isQuickMode() ? getActiveQuickPlate() : null,
 quickPick: (isQuickMode() && QUICK_PICK) ? { num: QUICK_PICK.num, by: QUICK_PICK.by } : null,
 timeZone: getActiveTimeZone(),
