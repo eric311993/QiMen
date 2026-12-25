@@ -174,7 +174,7 @@ gtag('config', 'G-VKV3FP5CRB');
               <div id="settings-leap-wrap">
                 <div class="settings-sub-title">置閏條件</div>
                 <div class="settings-seg" id="settings-leap-rule"></div>
-                <div class="settings-status-note">大雪、芒種超神幾天才置閏</div>
+                <div class="settings-status-note">大雪、芒種超神幾天才置閏（頭尾都算）</div>
               </div>
             </div>
           </div>
@@ -341,7 +341,7 @@ gtag('config', 'G-VKV3FP5CRB');
             <span class="help-indent">「中宮寄宮」：預設一律寄坤二；「陽艮陰坤」為陽遁寄艮八、陰遁寄坤二</span>
             <span class="help-indent">「外圍引干」：預設「干加值使」，時干放在值使門落宮後依序排；「八門帶干」為各門帶著原宮的地盤干；也可以不顯示</span>
             <span class="help-indent">「立向」「坐山」：透派的兩種時盤，在「時家盤別」選；往某個方位走用立向，待在原地用坐山；定局、起法、寄宮都固定，不用另外設定；點盤頭可在兩種之間切換</span>
-            <span class="help-indent">「置閏條件」：在「時家定局」選置閏或十時一局時出現，大雪、芒種超神滿九天（預設）或超過九天才置閏</span></li>
+            <span class="help-indent">「置閏條件」：在「時家定局」選置閏或十時一局時出現，大雪、芒種超神大於9天（預設）或大於等於9天才置閏；符頭日與交節日都算在內，若用兩個日期相減，會少一天</span></li>
           <li>陽盤真太陽時：在設定頁「時區」裡勾選並選所在地，預設不用；依經度與季節把鐘錶時間換算成當地太陽時間，再定日柱、時柱與局數。輸入的時間照鐘錶，換算後的時間顯示在盤頭「農曆」列（藍字）；用於陽盤時家、日盤、速斷（陽盤）、奇門曆的日盤與時盤、出行訣，奇門曆列出的時段仍是鐘錶時間；月家、年家看真實交節時刻，陰盤照鐘錶時間，都不換算。可選的地方依所選時區而定；命盤另有自己的真太陽時</li>
           <li>神煞設定：設定頁可選白虎玄武（預設）、勾陳朱雀或隨陰陽遁（陽遁勾陳朱雀、陰遁白虎玄武）；只改名稱，位置與出行訣判斷不變。「桃花」（預設不勾）：依時支標示咸池桃花，只用於陽盤時家</li>
         </ul>
@@ -1300,7 +1300,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.24 v10';
+<script>const APP_VERSION = '2026.12.25 v1';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2911,7 +2911,7 @@ const SCHOOL_OPTION_DEFAULT = { centerHost: 'kun', hidingStem: 'dutyGate', leapR
 const SCHOOL_OPTION_LABEL = {
 centerHost: { kun: '寄坤二', bySolstice: '陽艮陰坤' },
 hidingStem: { dutyGate: '干加值使', gateCarried: '八門帶干', none: '不顯示' },
-leapRule: { fromNine: '滿九天', overNine: '超過九天' }
+leapRule: { fromNine: '大於9天', fromEight: '大於等於9天' }
 };
 function normalizeSchoolOptions(raw) {
 const out = Object.assign({}, SCHOOL_OPTION_DEFAULT);
@@ -2938,7 +2938,7 @@ if (!MING_PAN_MODE && PLATE_MODE === 'yang' && PLATE_SUBMODE === 'time' && docum
 }
 function getYangTimeChartInfo(y, m, d, h, min, method, schoolOptions) {
 const useMethod = method || getActiveJuMethod();
-const leapDays = (schoolOptions || getActiveSchoolOptions()).leapRule === 'overNine' ? 10 : 9;
+const leapDays = (schoolOptions || getActiveSchoolOptions()).leapRule === 'fromEight' ? 8 : 9;
 if (useMethod === 'split') return getYangSplitChartNumber(y, m, d, h, min);
 if (useMethod === 'termStart') return getYangTermStartChartNumber(y, m, d, h, min);
 if (useMethod === 'nearestHead') return getYangNearestHeadChartNumber(y, m, d, h, min);
