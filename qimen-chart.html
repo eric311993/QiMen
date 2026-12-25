@@ -174,7 +174,7 @@ gtag('config', 'G-VKV3FP5CRB');
               <div id="settings-leap-wrap">
                 <div class="settings-sub-title">置閏條件</div>
                 <div class="settings-seg" id="settings-leap-rule"></div>
-                <div class="settings-status-note">大雪、芒種超神幾天才置閏（頭尾都算）</div>
+                <div class="settings-status-note">大雪、芒種走完<br>離冬至、夏至幾天才置閏（頭尾都算）</div>
               </div>
             </div>
           </div>
@@ -341,7 +341,7 @@ gtag('config', 'G-VKV3FP5CRB');
             <span class="help-indent">「中宮寄宮」：預設一律寄坤二；「陽艮陰坤」為陽遁寄艮八、陰遁寄坤二</span>
             <span class="help-indent">「外圍引干」：預設「干加值使」，時干放在值使門落宮後依序排；「八門帶干」為各門帶著原宮的地盤干；也可以不顯示</span>
             <span class="help-indent">「立向」「坐山」：透派的兩種時盤，在「時家盤別」選；往某個方位走用立向，待在原地用坐山；定局、起法、寄宮都固定，不用另外設定；點盤頭可在兩種之間切換</span>
-            <span class="help-indent">「置閏條件」：在「時家定局」選置閏或十時一局時出現，大雪、芒種超神大於9天（預設）或大於等於9天才置閏；符頭日與交節日都算在內，若用兩個日期相減，會少一天</span></li>
+            <span class="help-indent">「置閏條件」：在「時家定局」選置閏或十時一局時出現。大雪、芒種走完十五天後，下一個符頭日離冬至、夏至大於9天（預設）或大於等於9天，就把大雪或芒種再走一次；符頭日與交節日都算在內，若用兩個日期相減，會少一天</span></li>
           <li>陽盤真太陽時：在設定頁「時區」裡勾選並選所在地，預設不用；依經度與季節把鐘錶時間換算成當地太陽時間，再定日柱、時柱與局數。輸入的時間照鐘錶，換算後的時間顯示在盤頭「農曆」列（藍字）；用於陽盤時家、日盤、速斷（陽盤）、奇門曆的日盤與時盤、出行訣，奇門曆列出的時段仍是鐘錶時間；月家、年家看真實交節時刻，陰盤照鐘錶時間，都不換算。可選的地方依所選時區而定；命盤另有自己的真太陽時</li>
           <li>神煞設定：設定頁可選白虎玄武（預設）、勾陳朱雀或隨陰陽遁（陽遁勾陳朱雀、陰遁白虎玄武）；只改名稱，位置與出行訣判斷不變。「桃花」（預設不勾）：依時支標示咸池桃花，只用於陽盤時家</li>
         </ul>
@@ -1300,7 +1300,7 @@ showMapLoadNote(noteId, host, true, function() { withLeaflet(noteId, host, onRea
 });
 }
 </script>
-<script>const APP_VERSION = '2026.12.25 v1';
+<script>const APP_VERSION = '2026.12.25 v2';
 function fitHeaderCells(){document.querySelectorAll('.h-table td.hv').forEach(td=>{td.style.fontSize='';td.style.letterSpacing='';if(!td.clientWidth||td.scrollWidth<=td.clientWidth)return;let fs=12;while(td.scrollWidth>td.clientWidth&&fs>8){fs-=0.5;td.style.fontSize=fs+'px';}if(td.scrollWidth>td.clientWidth)td.style.letterSpacing='-1px';});}
 (function(){const t=document.querySelector('.h-table');if(!t)return;let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitHeaderCells();});};new MutationObserver(run).observe(t,{childList:true,characterData:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(run).observe(t);window.addEventListener('resize',run);run();})();
 const almanacPad2 = n => String(n).padStart(2,'0');
@@ -2821,18 +2821,45 @@ isZhiRunRepeat: false,
 row: null
 };
 }
-function getYangTenHourChartNumber(y, m, d, h, min, leapDays) {
-const zs = applyZiShiAdjustment(y, m, d, h);
-const base = getYangChartNumber(zs.y, zs.m, zs.d, leapDays);
-if (!base) return null;
+function stepChartByTenHours(base, y, m, d, h, min) {
 const hGZ = getGanZhiAt(new Date(Date.UTC(y, m - 1, d, h, min || 0))).hGZ;
 const xunIndex = Math.floor(getSixtyIndex(hGZ) / 10);
 const step = base.solsticeType === '陽' ? xunIndex : -xunIndex;
 return Object.assign({}, base, { chartNum: ((base.chartNum - 1 + step) % 9 + 9) % 9 + 1 });
 }
+function getNearestUpperHeadTime(date) {
+const day = _yangDateOnly(date).getTime();
+const past = _dayIndexInSixty(day) % 15;
+return day + (past <= 7 ? -past : 15 - past) * DAY_MS;
+}
+function getYangTenHourChartNumber(y, m, d, h, min, leapDays) {
+const zs = applyZiShiAdjustment(y, m, d, h);
+const base = getYangChartNumber(zs.y, zs.m, zs.d, leapDays);
+if (!base) return null;
+return stepChartByTenHours(base, y, m, d, h, min);
+}
 function getYangFacingChartNumber(y, m, d, h, min) {
-const base = getYangTenHourChartNumber(y, m, d, h, min, 9);
-return base && Object.assign({}, base, { plate: { layout: FIXED_PLATE_LAYOUT.facing, options: Object.assign({}, SCHOOL_OPTION_DEFAULT, { hidingStem: 'none' }) } });
+if (y < 1900) return null;
+const zs = applyZiShiAdjustment(y, m, d, h);
+const day = Date.UTC(zs.y, zs.m - 1, zs.d);
+let start = -Infinity;
+for (let yr = zs.y - 1; yr <= zs.y + 1; yr++) {
+const head = getNearestUpperHeadTime(_loadIntercalationJieqiTable(yr)['冬至']);
+if (head <= day && head > start) start = head;
+}
+const offset = Math.round((day - start) / DAY_MS);
+const block = Math.floor(offset / 15);
+const jieqi = YANG_CYCLE_TRAD[Math.min(block, 23)];
+const row = YANG_JU_TABLE[jieqi];
+const base = stepChartByTenHours({
+solsticeType: row.dun === '陽遁' ? '陽' : '陰',
+chartNum: row[['shang', 'zhong', 'xia'][Math.floor(offset % 15 / 5)]],
+jieqi,
+zhiRun: false,
+isZhiRunRepeat: block >= 24,
+row: null
+}, y, m, d, h, min);
+return Object.assign({}, base, { plate: { layout: FIXED_PLATE_LAYOUT.facing, options: Object.assign({}, SCHOOL_OPTION_DEFAULT, { hidingStem: 'none' }) } });
 }
 function getYangSittingChartNumber(y, m, d, h, min) {
 if (y < 1900) return null;
@@ -2842,9 +2869,7 @@ let governing = null;
 for (let yr = zs.y - 1; yr <= zs.y + 1; yr++) {
 const table = _loadIntercalationJieqiTable(yr);
 ['冬至', '夏至'].forEach(name => {
-const solsticeDay = _yangDateOnly(table[name]).getTime();
-const past = _dayIndexInSixty(solsticeDay) % 15;
-const start = solsticeDay + (past <= 7 ? -past : 15 - past) * DAY_MS;
+const start = getNearestUpperHeadTime(table[name]);
 if (start <= day && (!governing || start > governing.start)) governing = { name, start };
 });
 }
@@ -6352,7 +6377,12 @@ const jieqi = YANG_CYCLE_TRAD[_yangSimCursorIndex];
 const jt = YANG_JU_TABLE[jieqi];
 const real = _yangGetRealJieqiDate(_yangSimCursorIndex, _yangSimCursorDate);
 const diffDays = real ? _yangDayDiff(real, _yangSimCursorDate) : null;
-const isTrigger = (jieqi === '大雪' || jieqi === '芒種') && diffDays !== null && diffDays >= _leapDays;
+let isTrigger = false;
+if (jieqi === '大雪' || jieqi === '芒種') {
+const nextHead = _yangAddDays(_yangSimCursorDate, 15);
+const solstice = _yangGetRealJieqiDate((_yangSimCursorIndex + 1) % 24, nextHead);
+isTrigger = solstice !== null && _yangDayDiff(solstice, nextHead) >= _leapDays;
+}
 const row = {
 date: _yangSimCursorDate, jieqi, dun: jt.dun,
 shang: jt.shang, zhong: jt.zhong, xia: jt.xia,
